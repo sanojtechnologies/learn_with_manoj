@@ -128,11 +128,8 @@ export function websiteJsonLd() {
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     inLanguage: 'en',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${SITE_URL}/blog?q={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    },
+    // No SearchAction: the site has no search, and Google crawled the
+    // template URL (/blog?q={search_term_string}) as a page of its own.
   };
 }
 
