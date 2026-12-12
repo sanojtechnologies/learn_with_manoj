@@ -12,6 +12,7 @@
 import { Innertube } from 'youtubei.js';
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const TSV = 'scripts/channel-videos.tsv';
 const POSTS_DIR = 'src/content/posts';
@@ -55,14 +56,14 @@ const PATTERN_CATEGORY = (title) => {
 
 // ---------------- Pure helpers ----------------
 
-function classifyVideo(title) {
+export function classifyVideo(title) {
   for (const [key, def] of Object.entries(SERIES)) {
     if (def.match(title)) return key;
   }
   return null;
 }
 
-function cleanTitle(rawTitle) {
+export function cleanTitle(rawTitle) {
   let t = rawTitle;
   // Strip trailing pipe-delimited hashtags / noise.
   t = t.replace(/\s*\|\s*#\w+(?:\s*#\w+)*\s*$/u, '');
@@ -73,7 +74,7 @@ function cleanTitle(rawTitle) {
   return t;
 }
 
-function fitTitle(title) {
+export function fitTitle(title) {
   const cleaned = cleanTitle(title);
   if (cleaned.length <= TITLE_MAX) return cleaned;
   // Trim at last word boundary <= TITLE_MAX-1 (leaving room for an ellipsis).
@@ -83,7 +84,7 @@ function fitTitle(title) {
   return base.replace(/[\s\-—|:,.]+$/u, '');
 }
 
-function slugify(value) {
+export function slugify(value) {
   return value
     .toLowerCase()
     .replace(/[—–]/gu, '-')
@@ -92,7 +93,7 @@ function slugify(value) {
     .slice(0, 80);
 }
 
-function buildSlug(title) {
+export function buildSlug(title) {
   let s = cleanTitle(title);
   // Strip series numbering tail / parenthetical episode markers for cleaner slugs.
   s = s.replace(/\s*\([^)]*#\d+\)/gu, '');
@@ -101,7 +102,7 @@ function buildSlug(title) {
   return slugify(s);
 }
 
-function buildTags(title, seriesKey) {
+export function buildTags(title, seriesKey) {
   const tags = [...SERIES[seriesKey].tags];
   if (seriesKey === 'design_patterns') {
     const cat = PATTERN_CATEGORY(title);
@@ -111,7 +112,7 @@ function buildTags(title, seriesKey) {
   return [...new Set(tags)];
 }
 
-function smartTruncate(text, max) {
+export function smartTruncate(text, max) {
   if (!text) return text;
   if (text.length <= max) return text;
   const cut = text.slice(0, max - 1);
@@ -128,7 +129,7 @@ function smartTruncate(text, max) {
  * (e.g. "The AI Masterclass | Part N | ...") that's worthless as a hook —
  * skip past it to the next paragraph that reads like prose.
  */
-function pickHookParagraph(rawDescription) {
+export function pickHookParagraph(rawDescription) {
   if (!rawDescription) return '';
   const paragraphs = rawDescription
     .split(/\n\s*\n/u)
@@ -144,7 +145,7 @@ function pickHookParagraph(rawDescription) {
   return paragraphs[0] ?? '';
 }
 
-function buildMetaDescription(rawDescription, fittedTitle) {
+export function buildMetaDescription(rawDescription, fittedTitle) {
   if (!rawDescription) return smartTruncate(`Show notes and chapter list for "${fittedTitle}" from the LearnwithManoj YouTube channel.`, DESC_MAX);
   const hook = pickHookParagraph(rawDescription);
   if (hook.length >= DESC_MIN && hook.length <= DESC_MAX) return hook;
@@ -155,7 +156,7 @@ function buildMetaDescription(rawDescription, fittedTitle) {
 // "0:00 - Title", "00:00 — Title", "12:34: Title", "1:23:45 - Title"
 const CHAPTER_RE = /^\s*(?:[^\d\s][^A-Za-z0-9]?\s*)?((?:\d+:)?\d{1,2}:\d{2})\s*[-—:]\s+(.{2,})$/u;
 
-function extractChapters(description) {
+export function extractChapters(description) {
   if (!description) return [];
   const out = [];
   for (const line of description.split(/\r?\n/u)) {
@@ -168,7 +169,7 @@ function extractChapters(description) {
 
 const URL_RE = /(https?:\/\/[^\s)]+)/u;
 
-function extractLinks(description) {
+export function extractLinks(description) {
   const links = { playlist: null, prev: null, next: null, github: null };
   if (!description) return links;
   const lines = description.split(/\r?\n/u);
@@ -189,7 +190,7 @@ function extractLinks(description) {
   return links;
 }
 
-function buildBody({ rawDescription, chapters, links, fittedTitle, lengthMin, lengthSec, seriesLabel, hubTag }) {
+export function buildBody({ rawDescription, chapters, links, fittedTitle, lengthMin, lengthSec, seriesLabel, hubTag }) {
   const hookPara = pickHookParagraph(rawDescription);
   const hook = hookPara
     ? smartTruncate(hookPara, 420)
@@ -220,7 +221,7 @@ function buildBody({ rawDescription, chapters, links, fittedTitle, lengthMin, le
   return body;
 }
 
-function renderFrontmatter({ title, description, pubDate, tags, youtubeId }) {
+export function renderFrontmatter({ title, description, pubDate, tags, youtubeId }) {
   // YAML escaping: wrap title/description in double-quotes and escape inner quotes/backslashes.
   const yamlStr = (s) => `"${s.replace(/\\/gu, '\\\\').replace(/"/gu, '\\"')}"`;
   return [
@@ -236,7 +237,7 @@ function renderFrontmatter({ title, description, pubDate, tags, youtubeId }) {
   ].join('\n');
 }
 
-function toIsoDate(dateInput) {
+export function toIsoDate(dateInput) {
   if (!dateInput) return new Date().toISOString().slice(0, 10);
   const d = new Date(dateInput);
   if (!Number.isNaN(d.valueOf())) return d.toISOString().slice(0, 10);
@@ -245,7 +246,7 @@ function toIsoDate(dateInput) {
 
 // ---------------- I/O orchestration ----------------
 
-async function main() {
+export async function main() {
   const videos = readFileSync(TSV, 'utf8')
     .trim()
     .split(/\r?\n/u)
@@ -351,7 +352,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

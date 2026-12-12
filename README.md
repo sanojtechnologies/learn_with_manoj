@@ -29,6 +29,7 @@ npm run dev:fresh  # same, but clears Astro content caches first (use after addi
 npm run build      # static output in ./dist
 npm run preview    # serve the built site locally
 npm run check      # type-check Astro + TS
+npm run verify     # type-check, unit tests (100% coverage), build, integration tests
 ```
 
 > **Note:** Astro's first build prints a telemetry warning if `~/Library/Preferences/astro` isn't writable. Set `ASTRO_TELEMETRY_DISABLED=1` to silence it.
@@ -140,6 +141,14 @@ Frontmatter constraints (see [`src/content.config.ts`](src/content.config.ts)):
 ```
 
 ---
+
+## Tests
+
+- `npm run test:unit` covers `src/**/*.ts` and `scripts/**/*.mjs`, and fails below 100% coverage.
+- `npm run test:integration` checks the built site in `dist/`, so run `npm run build` first. A page or component without a test fails the run.
+- `npm run verify` runs everything. CI runs it on every push to `main` and every pull request.
+
+The working rules for AI-assisted sessions are in `CLAUDE.md`, with the model roles in `.claude/agents/`.
 
 ## Generating the default OG image
 

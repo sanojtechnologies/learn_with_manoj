@@ -13,7 +13,11 @@
     "astro": "astro",
     "check": "astro check",
     "icons": "node scripts/render-static-images.mjs",
-    "videos:dates": "node scripts/sync-video-dates.mjs"
+    "videos:dates": "node scripts/sync-video-dates.mjs",
+    "test": "npm run test:unit",
+    "test:unit": "vitest run --config vitest.config.ts --coverage",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "verify": "npm run check && npm run test:unit && npm run build && npm run test:integration"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.9",
@@ -29,5 +33,11 @@
     "tailwindcss": "^4.3.0",
     "typescript": "^5.7.0",
     "youtubei.js": "^18.3.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.2.0",
+    "vitest": "^5.1.2"
   }
 }

@@ -4,7 +4,7 @@
  * thumbnail + play button; only swap in the real iframe on click. This avoids
  * loading ~1MB of YouTube JS per page and keeps LCP fast.
  *
- * No client JS framework needed — a tiny inline handler does the swap.
+ * No client JS framework needed: `src/lib/player.ts` does the swap.
  */
 
 interface Props {
@@ -44,29 +44,7 @@ const embedSrc = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
   </button>
 </div>
 
-<script is:inline>
-  (function () {
-    if (window.__ytFacadeInit) return;
-    window.__ytFacadeInit = true;
-    document.addEventListener('click', function (event) {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-      const host = target.closest('[data-yt-embed]');
-      if (!host) return;
-      event.preventDefault();
-      const src = host.getAttribute('data-yt-src');
-      const title = host.getAttribute('data-yt-title') || 'YouTube video';
-      if (!src) return;
-      const iframe = document.createElement('iframe');
-      iframe.src = src;
-      iframe.title = title;
-      iframe.loading = 'lazy';
-      iframe.allow =
-        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      iframe.allowFullscreen = true;
-      iframe.className = 'absolute inset-0 h-full w-full border-0';
-      host.replaceChildren(iframe);
-    });
-  })();
+<script>
+  import { initPlayers } from '@/lib/player';
+  initPlayers(document);
 </script>

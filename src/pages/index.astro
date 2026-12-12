@@ -10,7 +10,7 @@ import {
   YT_HANDLE,
 } from '@/consts';
 import { formatDate, getPublishedPosts, postUrl } from '@/lib/posts';
-import { SERIES, seriesEpisodes } from '@/lib/series';
+import { SERIES, episodeCount, seriesEpisodes, seriesOf } from '@/lib/series';
 import { fetchLatestVideos } from '@/lib/youtube';
 
 const [posts, videos] = await Promise.all([
@@ -21,29 +21,13 @@ const videoTitles = new Map(videos.map((v) => [v.id, v.title]));
 
 // The hero leads with the latest episode: the newest post that has a video.
 const latest = posts.find((p) => p.data.youtubeId);
-const latestSeries = latest
-  ? SERIES.find((s) => latest.data.tags.some((t) => s.tags.includes(t)))
-  : undefined;
+const latestSeries = latest && seriesOf(latest);
 const latestEpisode = latest && latestSeries
   ? seriesEpisodes(latestSeries, posts, videoTitles).find((e) => e.post.id === latest.id)
   : undefined;
 
 // Episode counts in the copy come from the posts, so they never drift.
-const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
-const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-const spell = (n: number): string => {
-  if (n >= 100) return String(n);
-  const word = n < 20 ? ONES[n] : `${TENS[Math.floor(n / 10)]}${n % 10 ? `-${ONES[n % 10]}` : ''}`;
-  return word.charAt(0).toUpperCase() + word.slice(1);
-};
-const countOf = (slug: string) => {
-  const def = SERIES.find((s) => s.slug === slug);
-  return def ? posts.filter((p) => p.data.tags.some((t) => def.tags.includes(t))).length : 0;
-};
-const episodesOf = (slug: string) => {
-  const n = countOf(slug);
-  return `${spell(n)} ${n === 1 ? 'episode' : 'episodes'}`;
-};
+const episodesOf = (slug: string) => episodeCount(SERIES.find((s) => s.slug === slug)!, posts);
 
 // Each series as a numbered syllabus. The per-series copy is the homepage's own.
 const seriesCopy: Record<string, { intro: string[]; links: Array<{ href: string; label: string }> }> = {
@@ -324,26 +308,6 @@ const thumbFallback = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jp
 </BaseLayout>
 
 <script>
-  // Series switcher: arrow keys move between tabs; every panel shows without script.
-  for (const root of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-    const select = (tab: HTMLButtonElement, focus = false) => {
-      for (const t of tabs) {
-        const on = t === tab;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')!)?.classList.toggle('is-active', on);
-      }
-      if (focus) tab.focus();
-    };
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(tab));
-      tab.addEventListener('keydown', (e) => {
-        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (step) { e.preventDefault(); select(tabs[(i + step + tabs.length) % tabs.length], true); }
-        if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
-        if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
-      });
-    });
-  }
+  import { initTabs } from '@/lib/tabs';
+  initTabs(document);
 </script>

@@ -75,10 +75,11 @@ export async function fetchLatestVideos(
         if (!rss) return v;
         return {
           ...v,
-          // Prefer RSS for fields it provides authoritatively.
-          title: rss.title || v.title,
+          // Prefer RSS for fields it provides authoritatively. Every RSS entry has
+          // a title and a date (entryToVideo drops entries without them).
+          title: rss.title,
           description: rss.description || v.description,
-          publishedAt: rss.publishedAt ?? v.publishedAt,
+          publishedAt: rss.publishedAt,
           author: rss.author || v.author,
         };
       });
@@ -243,7 +244,7 @@ export function parseChannelFeed(xml: string): YouTubeVideo[] {
     if (video) videos.push(video);
   }
   return videos.sort(
-    (a, b) => (b.publishedAt?.getTime() ?? 0) - (a.publishedAt?.getTime() ?? 0),
+    (a, b) => b.publishedAt!.getTime() - a.publishedAt!.getTime(),
   );
 }
 

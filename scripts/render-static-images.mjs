@@ -29,7 +29,7 @@ const projectRoot = resolve(__dirname, '..');
 const publicDir = join(projectRoot, 'public');
 
 /** @type {{ src: string; out: string; width: number; height: number }[]} */
-const TARGETS = [
+export const TARGETS = [
   {
     src: join(publicDir, 'apple-touch-icon.svg'),
     out: join(publicDir, 'apple-touch-icon.png'),
@@ -44,7 +44,7 @@ const TARGETS = [
   },
 ];
 
-async function renderOne({ src, out, width, height }) {
+export async function renderOne({ src, out, width, height }) {
   const svg = await readFile(src);
   // density: 96 dpi × scale ensures crisp rasterisation at the target size
   // without librsvg trying to downscale the SVG's intrinsic viewport.
@@ -56,12 +56,16 @@ async function renderOne({ src, out, width, height }) {
   console.log(`  ✓ ${out.replace(projectRoot + '/', '')}  (${width}×${height})`);
 }
 
-console.log('Rendering brand bitmaps from SVG sources …');
-for (const target of TARGETS) {
-  try {
-    await renderOne(target);
-  } catch (err) {
-    console.error(`  ✗ failed to render ${target.out}:`, err.message);
-    process.exitCode = 1;
+export async function main() {
+  console.log('Rendering brand bitmaps from SVG sources …');
+  for (const target of TARGETS) {
+    try {
+      await renderOne(target);
+    } catch (err) {
+      console.error(`  ✗ failed to render ${target.out}:`, err.message);
+      process.exitCode = 1;
+    }
   }
 }
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main();

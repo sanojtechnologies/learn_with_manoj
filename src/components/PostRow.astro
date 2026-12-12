@@ -1,6 +1,7 @@
 ---
 import type { Post } from '@/lib/posts';
 import { formatDate, postUrl, tagUrl } from '@/lib/posts';
+import { codeParts } from '@/lib/text';
 
 interface Props {
   post: Post;
@@ -11,7 +12,7 @@ interface Props {
 
 const { post, headingLevel = 3, showTags = false } = Astro.props;
 // Descriptions mark code with backticks, as in Markdown.
-const parts = post.data.description.split(/`([^`]+)`/u);
+const parts = codeParts(post.data.description);
 const HeadingTag = `h${headingLevel}` as 'h2' | 'h3';
 const pub = post.data.pubDate;
 ---

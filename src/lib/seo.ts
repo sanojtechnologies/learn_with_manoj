@@ -215,6 +215,36 @@ export function videoObjectJsonLd(input: VideoObjectInput) {
   };
 }
 
+export interface ListedVideo {
+  id: string;
+  title: string;
+  description: string;
+  thumbnail: string;
+  publishedAt?: Date;
+}
+
+/**
+ * Every dated upload as a VideoObject, in one @graph so the page carries a
+ * single block. Videos link out to YouTube, so this is a plain list, not an
+ * ItemList carousel (which needs on-site detail pages).
+ */
+export function videoListJsonLd(videos: readonly ListedVideo[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': videos.flatMap((v) => {
+      if (!v.publishedAt) return [];
+      const { ['@context']: _context, ...video } = videoObjectJsonLd({
+        videoId: v.id,
+        name: v.title,
+        description: v.description || v.title,
+        uploadDate: v.publishedAt.toISOString(),
+        thumbnailUrl: v.thumbnail,
+      });
+      return [video];
+    }),
+  };
+}
+
 export interface BreadcrumbItem {
   name: string;
   url: string;

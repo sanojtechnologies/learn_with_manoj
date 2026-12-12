@@ -11,7 +11,8 @@ import {
   absoluteUrl,
 } from '@/lib/seo';
 import { formatDate, getPublishedPosts, postUrl, readingTime, tagUrl, type Post } from '@/lib/posts';
-import { SERIES, seriesEpisodes } from '@/lib/series';
+import { seriesEpisodes, seriesOf } from '@/lib/series';
+import { codeParts, opensWithDescription } from '@/lib/text';
 import { fetchLatestVideos } from '@/lib/youtube';
 import { YT_CHANNEL_ID } from '@/consts';
 
@@ -30,13 +31,11 @@ const heroAlt = data.heroAlt ?? data.title;
 const minutes = readingTime(body);
 
 // Most posts open with their description; the header lede then only repeats it.
-const plain = (t: string) => t.replace(/[`*_\\[\]]/gu, '').replace(/\s+/gu, ' ').trim();
-const firstPara = (body ?? '').split(/\n\s*\n/u).map((p) => p.trim()).find((p) => p && !/^(import |export |<|#|!\[|---)/u.test(p)) ?? '';
-const showLede = !plain(firstPara).startsWith(plain(data.description).slice(0, 60));
-const ledeParts = data.description.split(/`([^`]+)`/u);
+const showLede = !opensWithDescription(body, data.description);
+const ledeParts = codeParts(data.description);
 
 // The post's series, as a syllabus beside the article with this episode marked.
-const seriesDef = SERIES.find((s) => data.tags.some((t) => s.tags.includes(t)));
+const seriesDef = seriesOf(post);
 const episodes = seriesDef
   ? seriesEpisodes(
       seriesDef,

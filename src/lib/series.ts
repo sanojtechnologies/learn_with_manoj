@@ -5,6 +5,7 @@
  * no number rather than a guessed one.
  */
 import type { Post } from '@/lib/posts';
+import { spellNumber } from '@/lib/text';
 
 export interface SeriesDef {
   slug: string;
@@ -32,6 +33,17 @@ export function episodeNumber(...titles: Array<string | undefined>): number | un
     }
   }
   return undefined;
+}
+
+/** The series a post belongs to, if any. */
+export function seriesOf(post: Post): SeriesDef | undefined {
+  return SERIES.find((s) => post.data.tags.some((t) => s.tags.includes(t)));
+}
+
+/** A series' size in words, for copy: "Sixteen episodes". */
+export function episodeCount(def: SeriesDef, posts: readonly Post[]): string {
+  const n = posts.filter((p) => p.data.tags.some((t) => def.tags.includes(t))).length;
+  return `${spellNumber(n)} ${n === 1 ? 'episode' : 'episodes'}`;
 }
 
 export interface Episode {
