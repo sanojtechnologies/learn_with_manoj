@@ -9,6 +9,7 @@ export async function GET(context: APIContext) {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     site: context.site ?? 'https://learnwithmanoj.com',
+    trailingSlash: false, // match the canonical URLs
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,

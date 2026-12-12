@@ -175,13 +175,13 @@ describe('src/pages/rss.xml.ts', () => {
     }
   });
 
-  // Known bug: rss() adds a trailing slash. Fixing it changes every guid, so feed
-  // readers may show old posts as new; waiting for the owner's decision.
-  it.fails('links every item to the same URL as the page canonical', () => {
+  it('links every item to the same URL as the page canonical', () => {
     const { items } = feed();
     const byTitle = new Map(loadPosts().map((p) => [p.title, p]));
     for (const item of items) {
-      expect(item.link, item.title).toBe(`${SITE}${postHref(byTitle.get(item.title)!)}`);
+      const url = `${SITE}${postHref(byTitle.get(item.title)!)}`;
+      expect(item.link, item.title).toBe(url);
+      expect([item.guid].flat().map((g: any) => g?.['#text'] ?? g), item.title).toEqual([url]);
     }
   });
 
