@@ -1,0 +1,40 @@
+---
+title: "Open-Closed Principle (OCP) - SOLID Design Principles | 3/10"
+seoTitle: "Open-Closed Principle (OCP) explained"
+description: "Open for extension, closed for modification: how polymorphism fixes a switch statement that keeps growing, and when a plain switch is still the better choice."
+pubDate: 2026-05-18
+tags:
+  - design-principles
+  - solid
+  - oop
+  - software-engineering
+youtubeId: WIC3jK7_cO8
+---
+
+A `switch` statement that has grown a new case every quarter for two years: that's the smell. The Open-Closed Principle says code should be **open for extension, closed for modification**, and polymorphism is the usual way to get there.
+
+## What's in the video (7m 32s)
+
+- **0:00** Open Closed Principle (OCP): Introduction
+- **1:15** What Does Open Closed Principle (OCP) Actually Mean?
+- **1:40** Definition of Open Closed Principle (OCP) by Bertrand Meyer & Robert C. Martin
+- **2:12** How Open Closed Principle (OCP) is Implemented?
+- **3:27** When to Avoid Open Closed Principle (OCP)?
+- **5:09** When to Use Open Closed Principle (OCP)?
+- **6:25** Open Closed Principle (OCP) is Betting on Future Flexibility
+- **6:54** Open Closed Principle (OCP): Key Takeaway
+
+## Key takeaways
+
+- **What it means in practice.** You add new behavior by adding new code, not by editing code that already works and is already tested.
+- **The move.** Put the varying behavior behind an interface and give each case its own implementation. A new case becomes a new class, and the caller doesn't change.
+- **When to skip it.** If the set of cases is genuinely closed, such as the seven days of the week, a `switch` is clearer than a hierarchy of strategies.
+- **It's a bet.** Every extension point costs something today for flexibility you may never use. Place the bet where change has already happened, not where you imagine it might.
+
+## Resources
+
+- Full **Design Principles** series: [YouTube playlist](https://www.youtube.com/playlist?list=PL55symSEWBbMCnSpymmvBoJYxI-o5aRpM)
+- Previous episode: [Single Responsibility Principle (SRP) - SOLID Design Principles](/blog/single-responsibility-principle-srp-explained)
+- Next episode: [Liskov Substitution Principle (LSP) - SOLID Design Principles](/blog/liskov-substitution-principle-lsp-explained)
+
+For more in this series, visit the [#design-principles tag page](/tags/design-principles) or jump to the [channel uploads list](/videos) for everything else.

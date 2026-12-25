@@ -91,7 +91,7 @@ Your post body in **MDX**. Embed code, callouts, and components.
 
 Frontmatter constraints (see [`src/content.config.ts`](src/content.config.ts)):
 
-- `title`: 10–80 chars
+- `title`: 10–100 chars
 - `description`: 50–170 chars (sits in the OG/Twitter/meta description sweet spot)
 - `tags`: array of strings, each ≥ 2 chars
 - `youtubeId`: must be a valid 11-char YouTube video ID

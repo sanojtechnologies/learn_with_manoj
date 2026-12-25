@@ -1,0 +1,38 @@
+---
+title: "Flyweight Pattern Explained - Shared State Optimization | 14/25"
+description: "How games draw thousands of trees without running out of memory: share the intrinsic state, keep the extrinsic state per object, and profile first."
+pubDate: 2026-05-14
+tags:
+  - design-patterns
+  - structural-patterns
+  - oop
+  - software-engineering
+youtubeId: xUKPAevbeEY
+---
+
+The **Flyweight Pattern** saves memory by sharing common data across many objects. Instead of 10,000 full tree objects in a game, you keep *one* tree model and 10,000 light position records that point to it.
+
+## What's in the video (5m 49s)
+
+- **0:00** The Flyweight Design Pattern
+- **0:32** Real-World Analogy: The Tea Stall Secret
+- **1:39** What is Flyweight Pattern?
+- **3:13** When to Use Flyweight Pattern? and When to Avoid Flyweight Pattern?
+- **3:54** How Flyweight Pattern Works?
+- **4:46** Final Takeaway of the Flyweight Pattern
+
+## Key takeaways
+
+- **Intrinsic state is shared.** The mesh, texture or font is the same for every instance, so it's stored once.
+- **Extrinsic state is per instance.** Position, health and coordinates differ each time, so they stay outside the shared object. Getting this split right is the whole pattern.
+- **Where you'll meet it.** Java's String pool, shared meshes and textures in game engines, and glyph rendering in text editors.
+- **Profile before you use it.** The most common mistake is adding Flyweight before anything shows memory is the problem. With hundreds of objects, it's complexity for nothing.
+
+## Resources
+
+- Full **Design Patterns** series: [YouTube playlist](https://www.youtube.com/playlist?list=PL55symSEWBbPUR_p8ID98itC2e37f6zw8)
+- Previous episode: [Facade Pattern Explained - Simplify Any API](/blog/facade-pattern-explained-simplify-any-api)
+- Next episode: [Proxy Pattern Explained - The Bouncer for Your Objects](/blog/proxy-pattern-explained-the-bouncer-for-your-objects)
+- Source notes on GitHub: [learnwithmanoj/design-patterns-simplified](https://github.com/learnwithmanoj/design-patterns-simplified/blob/main/14-structural-flyweight.md)
+
+For more in this series, visit the [#design-patterns tag page](/tags/design-patterns) or jump to the [channel uploads list](/videos) for everything else.

@@ -1,0 +1,39 @@
+---
+title: "Liskov Substitution Principle (LSP) - SOLID Design Principles | 4/10"
+seoTitle: "Liskov Substitution Principle (LSP) explained"
+description: "Why a Square that inherits from Rectangle breaks your tests: subtypes must honor the parent's contract (preconditions, postconditions, invariants)."
+pubDate: 2026-05-19
+tags:
+  - design-principles
+  - solid
+  - oop
+  - software-engineering
+youtubeId: 7UwBm7az8p0
+---
+
+A `Square` inherits from `Rectangle`, and the unit test catches fire. The Liskov Substitution Principle is the part of SOLID many people skip because it sounds academic. It's also the one that explains why your test suite breaks when you “just add a subclass”.
+
+## What's in the video (8m 30s)
+
+- **0:00** Liskov Substitution Principle (LSP): Introduction
+- **1:12** Definition of Liskov Substitution Principle (LSP) by Barbara Liskov
+- **2:01** Contract Dimensions in Liskov Substitution Principle (LSP)
+- **2:12** The Trojan Horse: Square & Rectangle Analogy
+- **3:27** Real-World Violation of the Liskov Substitution Principle (LSP)
+- **5:58** Composition Over Inheritance: The Escape Hatch
+- **7:37** Liskov Substitution Principle (LSP): Key Takeaway
+
+## Key takeaways
+
+- **The rule in plain language.** Anywhere the parent type works, the subtype must work too, without the caller knowing the difference.
+- **A contract is more than method signatures.** A subtype can't demand more than its parent (*preconditions*), can't promise less (*postconditions*), and must keep whatever the parent keeps true (*invariants*).
+- **Why Square fails.** Code using a `Rectangle` expects to set width and height independently. A `Square` changes both at once, so it compiles and still breaks the promise.
+- **The escape hatch.** When “is a” holds in the real world but not in behavior, stop inheriting. Use composition instead.
+
+## Resources
+
+- Full **Design Principles** series: [YouTube playlist](https://www.youtube.com/playlist?list=PL55symSEWBbMCnSpymmvBoJYxI-o5aRpM)
+- Previous episode: [Open-Closed Principle (OCP) - SOLID Design Principles](/blog/open-closed-principle-ocp-explained)
+- Next episode: [Interface Segregation & Dependency Inversion Principle (ISP + DIP) - SOLID Design Principles](/blog/interface-segregation-and-dependency-inversion-isp-dip-explained)
+
+For more in this series, visit the [#design-principles tag page](/tags/design-principles) or jump to the [channel uploads list](/videos) for everything else.

@@ -21,14 +21,19 @@ export async function main(channelId = process.argv[2]) {
 
   const out = [];
   const seen = new Set();
+  // YouTube serves playlist items as `LockupView` now; `PlaylistVideo` is the older shape.
   const push = (v) => {
-    if (!v?.id || seen.has(v.id)) return;
-    seen.add(v.id);
+    const id = v?.id ?? v?.content_id;
+    if (!id || seen.has(id) || (v.content_type && v.content_type !== 'VIDEO')) return;
+    seen.add(id);
+    const details = (v.metadata?.metadata?.metadata_rows ?? [])
+      .flatMap((row) => row.metadata_parts ?? [])
+      .map((part) => part.text.text);
     out.push({
-      id: v.id,
-      title: v.title?.text ?? '',
-      published: v.published?.text ?? '',
-      views: v.view_count?.text ?? '',
+      id,
+      title: (v.title ?? v.metadata?.title)?.text ?? '',
+      published: v.published?.text ?? details.find((d) => d.endsWith(' ago')) ?? '',
+      views: v.view_count?.text ?? details.find((d) => !d.endsWith(' ago')) ?? '',
     });
   };
 

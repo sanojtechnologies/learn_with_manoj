@@ -1,0 +1,42 @@
+---
+title: "Cohesion and Coupling Explained - High Cohesion and Low Coupling | 7/10"
+seoTitle: "Cohesion and coupling explained"
+description: "Why a small change means editing seven files. The cohesion ladder, the coupling spectrum, and how SOLID follows from high cohesion and low coupling."
+pubDate: 2026-05-25
+tags:
+  - design-principles
+  - oop
+  - software-engineering
+youtubeId: WmOTB2x9k1E
+---
+
+Why does a “small change” mean editing seven files? The answer is cohesion and coupling, two structural ideas that are older than SOLID and arguably more fundamental.
+
+## What's in the video (7m 23s)
+
+- **0:00** Cohesion and Coupling: Introduction
+- **0:21** Evolution of Software Design
+- **1:15** Cohesion vs Coupling
+- **1:42** What is Cohesion?
+- **2:15** What is Coupling?
+- **2:43** SOLID Principles vs High Cohesion and Low Coupling
+- **3:55** False Abstraction: The Over-Engineering Trap
+- **5:02** The CUPID Framework: Properties Over Rules
+- **6:09** Diagnostic Questions: Evaluate your Code
+- **6:58** Cohesion and Coupling: Key Takeaway
+
+## Key takeaways
+
+- **Cohesion looks inside a module.** It asks how strongly the parts belong together. On Constantine and Yourdon's ladder, *coincidental* cohesion is at the bottom and *functional* cohesion is at the top.
+- **Coupling looks between modules.** It asks how much one module must know about another. *Content* coupling, reaching into another module's internals, is the worst. *Data* coupling, passing only what's needed, is the best.
+- **The `Utils` package is the classic warning sign.** Its contents share nothing except having nowhere else to go, which is coincidental cohesion by definition.
+- **SOLID follows from this.** Each SOLID principle can be re-derived from “high cohesion, low coupling”.
+- **Don't overdo it.** Splitting code behind a false abstraction can raise coupling while looking tidy. The episode also introduces CUPID, which describes properties to aim for instead of rules to follow.
+
+## Resources
+
+- Full **Design Principles** series: [YouTube playlist](https://www.youtube.com/playlist?list=PL55symSEWBbMCnSpymmvBoJYxI-o5aRpM)
+- Previous episode: [DRY, KISS, YAGNI Explained - Clean Code Principles](/blog/dry-kiss-yagni-explained)
+- Next episode: [Composition Over Inheritance and Separation of Concerns](/blog/composition-over-inheritance-and-separation-of-concerns)
+
+For more in this series, visit the [#design-principles tag page](/tags/design-principles) or jump to the [channel uploads list](/videos) for everything else.

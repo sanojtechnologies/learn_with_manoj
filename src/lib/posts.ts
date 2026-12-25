@@ -130,6 +130,10 @@ const TAG_DESCRIPTIONS: Record<string, string> = {
     'Scalability, load balancing, caching, sharding, CAP theorem, monolith versus microservices: the architectural decisions that decide whether your app survives its first growth spurt.',
   'design-patterns':
     'The Gang-of-Four patterns reframed without the ceremony. When each pattern solves a real problem, when it is overkill, and the code smells that call for it.',
+  'design-principles':
+    'The ideas underneath good object design: SOLID, DRY, KISS, YAGNI, cohesion and coupling, composition over inheritance, GRASP. What each one means, and when to ignore it.',
+  solid:
+    'The five SOLID principles in plain language: single responsibility, open-closed, Liskov substitution, interface segregation and dependency inversion, each with a real refactor or a common misreading.',
   'creational-patterns':
     'Patterns for creating objects without coupling client code to concrete classes: Singleton, Factory Method, Abstract Factory, Builder, Prototype. With practical guidance on when each one actually helps.',
   'structural-patterns':

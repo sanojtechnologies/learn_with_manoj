@@ -1,0 +1,39 @@
+---
+title: "Single Responsibility Principle (SRP) - SOLID Design Principles | 2/10"
+seoTitle: "Single Responsibility Principle (SRP) explained"
+description: "SRP is not “a class should do one thing”. It means one reason to change, where a reason is a stakeholder. With an Invoice refactor and the opposite trap."
+pubDate: 2026-05-17
+tags:
+  - design-principles
+  - solid
+  - oop
+  - software-engineering
+youtubeId: oyDKvB15UpQ
+---
+
+“A class should do one thing” is not what the Single Responsibility Principle says. That reading produces either god classes or tiny classes with nothing in them. Robert C. Martin's definition is that a class should have **one reason to change**, where a “reason” is a stakeholder.
+
+## What's in the video (7m 59s)
+
+- **0:00** Single Responsibility Principle (SRP): Introduction
+- **0:35** What Does Single Responsibility Principle (SRP) Actually Mean?
+- **1:47** Definition of Single Responsibility Principle (SRP) by Robert C. Martin
+- **4:00** Principle of Unintended Consequences
+- **5:07** When to Use Single Responsibility Principle (SRP)?
+- **5:35** When to Avoid Single Responsibility Principle (SRP)?
+- **6:41** Single Responsibility Principle (SRP): Key Takeaway
+
+## Key takeaways
+
+- **Ask who, not what.** Count the groups of people who can request a change to a class. More than one means more than one responsibility.
+- **The Invoice example.** One `Invoice` class serves Finance, Shipping and Compliance. Three stakeholders means three reasons to change, so it becomes three classes.
+- **What it protects you from.** When stakeholders share a class, a change made for one can quietly break another. Separate classes keep the damage local.
+- **The opposite trap.** Split too aggressively and the domain disappears into a pile of micro-classes that only make sense together. If the pieces always change together, they belong together.
+
+## Resources
+
+- Full **Design Principles** series: [YouTube playlist](https://www.youtube.com/playlist?list=PL55symSEWBbMCnSpymmvBoJYxI-o5aRpM)
+- Previous episode: [Why Design Principles Exist?](/blog/why-design-principles-exist)
+- Next episode: [Open-Closed Principle (OCP) - SOLID Design Principles](/blog/open-closed-principle-ocp-explained)
+
+For more in this series, visit the [#design-principles tag page](/tags/design-principles) or jump to the [channel uploads list](/videos) for everything else.

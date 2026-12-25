@@ -1,0 +1,41 @@
+---
+title: "Proxy Pattern Explained - The Bouncer for Your Objects | 15/25"
+description: "A stand-in with the same interface that can lazy-load, cache, check permissions or call a remote server. The three proxy types, and Proxy vs Decorator."
+pubDate: 2026-05-15
+tags:
+  - design-patterns
+  - structural-patterns
+  - oop
+  - software-engineering
+youtubeId: i7T-e7tkFSM
+---
+
+The **Proxy Pattern** puts a stand-in between the client and the real object. The stand-in has the same interface, so the client has no idea it's there, but it can intercept every call.
+
+## What's in the video (5m 45s)
+
+- **0:00** The Proxy Design Pattern
+- **0:48** Real-World Analogy: The Security Vault
+- **1:24** What is Proxy Pattern?
+- **2:10** The Agent Object in the Proxy Design Pattern
+- **2:39** How The Proxy Pattern Works?
+- **3:36** When to Use Proxy Pattern?
+- **4:18** Structural Design Patterns vs Behavioral Design Patterns
+- **5:11** Final Takeaway of the Proxy Pattern
+
+## Key takeaways
+
+- **Virtual Proxy.** Puts off creating an expensive object until someone needs it. Hibernate's lazy loading works this way.
+- **Protection Proxy.** Checks permissions before letting a call through. This is the bouncer from the title.
+- **Remote Proxy.** Makes an object on another machine feel local.
+- **Proxy or Decorator?** They can look identical in code, and the difference is intent. A decorator *adds behavior*, while a proxy *controls access*.
+- **In your language.** JavaScript has a built-in `Proxy`, which Vue 3's reactivity is built on.
+- **Skip it when** the real object is cheap to create or there's nothing to intercept.
+
+## Resources
+
+- Full **Design Patterns** series: [YouTube playlist](https://www.youtube.com/playlist?list=PL55symSEWBbPUR_p8ID98itC2e37f6zw8)
+- Previous episode: [Flyweight Pattern Explained - Shared State Optimization](/blog/flyweight-pattern-explained-shared-state-optimization)
+- Source notes on GitHub: [learnwithmanoj/design-patterns-simplified](https://github.com/learnwithmanoj/design-patterns-simplified/blob/main/15-structural-proxy.md)
+
+For more in this series, visit the [#design-patterns tag page](/tags/design-patterns) or jump to the [channel uploads list](/videos) for everything else.

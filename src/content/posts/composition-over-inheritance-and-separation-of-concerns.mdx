@@ -1,0 +1,41 @@
+---
+title: "Composition Over Inheritance and Separation of Concerns | 8/10"
+seoTitle: "Composition over inheritance and separation of concerns"
+description: "Why the Gang of Four favored composition: a Bird, FlyingBird, Penguin hierarchy refactored so flight is a behavior, plus separation of concerns by layer."
+pubDate: 2026-05-27
+tags:
+  - design-principles
+  - oop
+  - software-engineering
+youtubeId: aDnUlXM8kFE
+---
+
+The class hierarchy is six levels deep and the bug is on level four. Good luck. This episode explains why the Gang of Four told us to favor composition over inheritance, and where inheritance still wins.
+
+## What's in the video (8m 17s)
+
+- **0:00** Composition and Separation of Concerns: Introduction
+- **0:57** What is Tight Coupling?
+- **1:13** Inheritance Boundaries: Uses for Inheritance
+- **2:03** Inheritance vs Composition
+- **2:29** Composition Over Inheritance
+- **4:14** Separation of Concerns (SoC)
+- **5:58** Micro Scale (SRP) vs Macro Scale (SoC)
+- **6:47** Avoiding Wrong Abstraction
+- **7:07** What are Sealed Types?
+- **7:30** Composition and Separation of Concerns: Key Takeaway
+
+## Key takeaways
+
+- **Inheritance couples tightly.** A subclass depends on its parent's implementation, so a change near the top of the tree can surprise everything below it.
+- **Flight is a behavior, not a position in a tree.** The `Bird` → `FlyingBird` → `Penguin` hierarchy collapses into a flat design where each bird is given the behaviors it has.
+- **Inheritance still has a place.** Small, sealed hierarchies, where every subtype is known and controlled, are a good fit.
+- **Separation of Concerns is the same idea, one level up.** SRP works at the scale of a class. SoC works at the scale of layers: UI, application, domain and infrastructure.
+
+## Resources
+
+- Full **Design Principles** series: [YouTube playlist](https://www.youtube.com/playlist?list=PL55symSEWBbMCnSpymmvBoJYxI-o5aRpM)
+- Previous episode: [Cohesion and Coupling Explained - High Cohesion and Low Coupling](/blog/cohesion-and-coupling-explained)
+- Next episode: [GRASP Principles and Law of Demeter Explained](/blog/grasp-principles-and-law-of-demeter-explained)
+
+For more in this series, visit the [#design-principles tag page](/tags/design-principles) or jump to the [channel uploads list](/videos) for everything else.

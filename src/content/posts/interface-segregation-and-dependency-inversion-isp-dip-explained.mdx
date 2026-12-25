@@ -1,0 +1,43 @@
+---
+title: "Interface Segregation & Dependency Inversion Principle (ISP + DIP) - SOLID Design Principles | 5/10"
+seoTitle: "Interface Segregation & Dependency Inversion (ISP + DIP)"
+description: "The last two letters of SOLID together: keep interfaces small, depend on abstractions the caller owns, and stop confusing DIP with dependency injection."
+pubDate: 2026-05-21
+tags:
+  - design-principles
+  - solid
+  - oop
+  - software-engineering
+youtubeId: i-cKb-sTpkU
+---
+
+A class implements a twelve-method interface and uses two of them. Next to it sits the principle that gets confused with dependency injection more than any other. The last two letters of SOLID are covered together here because they cooperate.
+
+## What's in the video (6m 58s)
+
+- **0:00** Interface Segregation Principle & Dependency Inversion Principle (ISP + DIP): Introduction
+- **0:52** Cooperating Pair: Interface Segregation Principle & Dependency Inversion Principle (ISP + DIP)
+- **1:19** Solving Fat Interfaces: Interface Segregation Principle (ISP)
+- **1:54** How Interface Segregation Principle (ISP) Works?
+- **2:30** Inverting Dependency: Dependency Inversion Principle (DIP)
+- **3:14** How Dependency: Dependency Inversion Principle (DIP) Works?
+- **3:40** Interface Segregation Principle (ISP) vs Dependency Inversion Principle (DIP)
+- **4:42** Cost of Abstraction: The Interface Tax
+- **5:49** Who Owns the Abstraction in Object-Oriented Programming (OOP)?
+- **6:20** Interface Segregation & Dependency Inversion Principle (ISP + DIP): Key Takeaway
+
+## Key takeaways
+
+- **Interface Segregation (ISP).** Clients shouldn't depend on methods they don't use. Split a fat interface into small ones shaped by what each client needs.
+- **Dependency Inversion (DIP).** High-level modules shouldn't depend on low-level details. Both should depend on abstractions.
+- **The caller owns the abstraction.** The interface belongs with the code that uses it, not with the code that implements it. That ownership is what makes the dependency inverted.
+- **DIP is not dependency injection.** Injection is a way of passing dependencies in. Inversion is about which direction the dependencies point. You can inject everything and still depend on details.
+- **The interface tax.** Every abstraction adds a hop for the reader. An interface with one implementation and no second one in sight may not be worth it.
+
+## Resources
+
+- Full **Design Principles** series: [YouTube playlist](https://www.youtube.com/playlist?list=PL55symSEWBbMCnSpymmvBoJYxI-o5aRpM)
+- Previous episode: [Liskov Substitution Principle (LSP) - SOLID Design Principles](/blog/liskov-substitution-principle-lsp-explained)
+- Next episode: [DRY, KISS, YAGNI Explained - Clean Code Principles](/blog/dry-kiss-yagni-explained)
+
+For more in this series, visit the [#design-principles tag page](/tags/design-principles) or jump to the [channel uploads list](/videos) for everything else.

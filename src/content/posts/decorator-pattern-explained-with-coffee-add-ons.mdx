@@ -1,0 +1,41 @@
+---
+title: "Decorator Pattern Explained with Stacking Coffee Add-ons | 12/25"
+description: "Add behavior to an object at runtime by wrapping it, like stacking add-ons on a coffee order. How Decorator works, and when a simpler option is better."
+pubDate: 2026-05-12
+tags:
+  - design-patterns
+  - structural-patterns
+  - oop
+  - software-engineering
+youtubeId: 2zRyESykOk4
+---
+
+The **Decorator Pattern** adds features to an object at runtime by wrapping it in layers, like stacking milk, whip and vanilla onto a plain coffee. There's no subclass explosion, and the original class stays untouched.
+
+## What's in the video (5m 35s)
+
+- **0:00** The Decorator Design Pattern
+- **1:42** Real-World Example: The Coffee Analogy
+- **2:22** What is Decorator Pattern?
+- **2:54** How Decorator Pattern Works?
+- **3:30** Decorator Pattern vs Inheritance
+- **4:01** When to Use Decorator Pattern?: The Single Responsibility Principle (SRP)
+- **4:30** When to Avoid Decorator Pattern?
+- **4:47** Final Takeaway of the Decorator Pattern
+
+## Key takeaways
+
+- **Same interface, one more layer.** Each decorator implements the interface of the object it wraps, so the caller can't tell a plain coffee from one with three add-ons.
+- **Every wrapper adds its own part.** In the coffee example, each add-on contributes to the price and the description, then passes the call inward.
+- **It's the Open/Closed Principle made practical.** You add behavior without editing the original class, and you avoid `MilkCoffee`, `MilkWhipCoffee` and `MilkWhipVanillaCoffee`.
+- **You've already used it.** Java's `BufferedReader` wraps a `FileReader`, and HTTP middleware wraps a request handler. Python's `@decorator` syntax is a close cousin.
+- **Skip it when** you only have two variations, plain inheritance would do, or Strategy fits better.
+
+## Resources
+
+- Full **Design Patterns** series: [YouTube playlist](https://www.youtube.com/playlist?list=PL55symSEWBbPUR_p8ID98itC2e37f6zw8)
+- Previous episode: [Composite Pattern Explained](/blog/composite-pattern-files-folders-trees)
+- Next episode: [Facade Pattern Explained - Simplify Any API](/blog/facade-pattern-explained-simplify-any-api)
+- Source notes on GitHub: [learnwithmanoj/design-patterns-simplified](https://github.com/learnwithmanoj/design-patterns-simplified/blob/main/12-structural-decorator.md)
+
+For more in this series, visit the [#design-patterns tag page](/tags/design-patterns) or jump to the [channel uploads list](/videos) for everything else.

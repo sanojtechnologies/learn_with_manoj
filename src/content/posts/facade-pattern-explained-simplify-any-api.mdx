@@ -1,0 +1,41 @@
+---
+title: "Facade Pattern Explained - Simplify Any API | 13/25"
+description: "Hide a complex subsystem behind one simple interface. The power-button analogy, how Facade differs from Adapter, and when a facade becomes a god class."
+pubDate: 2026-05-13
+tags:
+  - design-patterns
+  - structural-patterns
+  - oop
+  - software-engineering
+youtubeId: l-wzGaiexvM
+---
+
+The **Facade Pattern** hides a complex subsystem behind a single, simple interface. It's why `axios.get(url)` is one line when the real network call involves sockets, DNS, TLS and headers.
+
+## What's in the video (6m 49s)
+
+- **0:00** The Facade Design Pattern
+- **0:27** Real-World Analogy: The Everyday Simplicity
+- **0:50** The Power Button Analogy
+- **1:21** What is Facade Pattern?
+- **2:46** How Facade Pattern Works?
+- **4:17** When to Use Facade Pattern?
+- **5:44** When to Avoid Facade Pattern?
+- **6:10** Final Takeaway of the Facade Pattern
+
+## Key takeaways
+
+- **The power button.** One press hides electrical initialization, BIOS checks, driver loading and the operating system booting. A facade does the same for code.
+- **Callers stop orchestrating.** Without it, every caller has to drive a dozen classes in the right order. With it, that knowledge lives in one place.
+- **Facade is not Adapter.** They look similar in code. A facade *simplifies* a complex API for convenience, while an adapter *bridges* two interfaces that don't fit together.
+- **Good uses.** A subsystem with many callers, a third-party library you want to keep at arm's length, or a public API.
+- **Skip it when** the system is already simple or the facade hides more than it helps. Watch that it doesn't grow into a god class that does everything.
+
+## Resources
+
+- Full **Design Patterns** series: [YouTube playlist](https://www.youtube.com/playlist?list=PL55symSEWBbPUR_p8ID98itC2e37f6zw8)
+- Previous episode: [Decorator Pattern Explained with Stacking Coffee Add-ons](/blog/decorator-pattern-explained-with-coffee-add-ons)
+- Next episode: [Flyweight Pattern Explained - Shared State Optimization](/blog/flyweight-pattern-explained-shared-state-optimization)
+- Source notes on GitHub: [learnwithmanoj/design-patterns-simplified](https://github.com/learnwithmanoj/design-patterns-simplified/blob/main/13-structural-facade.md)
+
+For more in this series, visit the [#design-patterns tag page](/tags/design-patterns) or jump to the [channel uploads list](/videos) for everything else.

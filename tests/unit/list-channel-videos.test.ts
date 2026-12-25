@@ -75,6 +75,28 @@ describe('main', () => {
     expect(stderr).toEqual(['enumerated 3 videos']);
   });
 
+  it('reads the current LockupView items and skips anything that is not a video', async () => {
+    const lockup = (id: string, type: string, parts?: string[]) => ({
+      content_id: id,
+      content_type: type,
+      metadata: {
+        title: { text: `Title ${id}` },
+        metadata: parts && { metadata_rows: [{ metadata_parts: parts.map((text) => ({ text: { text } })) }] },
+      },
+    });
+    withPlaylist({
+      videos: [
+        lockup('a', 'VIDEO', ['932', '6mo ago']),
+        lockup('b', 'VIDEO'),
+        lockup('c', 'PLAYLIST', ['5 videos']),
+        { content_id: 'd', content_type: 'VIDEO', metadata: { metadata: { metadata_rows: [{}] } } },
+      ],
+      has_continuation: false,
+    });
+    await main('UCx');
+    expect(stdout).toEqual(['a\t6mo ago\t932\tTitle a\n', 'b\t\t\tTitle b\n', 'd\t\t\t\n']);
+  });
+
   it('handles a playlist without a videos array', async () => {
     withPlaylist({ has_continuation: false });
     await main('UCx');

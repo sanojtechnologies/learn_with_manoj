@@ -1,0 +1,41 @@
+---
+title: "GRASP Principles and Law of Demeter Explained | Clean Code Principles | Design Principles | 9/10"
+seoTitle: "GRASP principles and the Law of Demeter explained"
+description: "GRASP answers what SOLID doesn't: who should be responsible for this behavior? Plus the Law of Demeter, applied to a real train-wreck call chain."
+pubDate: 2026-05-29
+tags:
+  - design-principles
+  - oop
+  - software-engineering
+youtubeId: qQQTIYaQ6xw
+---
+
+`order.getCustomer().getAddress().getCity().getCountry()` is a train wreck: one line that depends on the inside of four objects. This episode brings a second lens to object design, Craig Larman's GRASP principles, together with the Law of Demeter.
+
+## What's in the video (7m 12s)
+
+- **0:00** GRASP Principles and Law of Demeter: Introduction
+- **0:52** SOLID Principles vs GRASP Principles
+- **1:33** What are GRASP Principles?
+- **1:48** Types of GRASP Principles
+- **2:01** Information Expert, Creator and Pure Fabrication
+- **4:09** What is Law of Demeter?
+- **5:09** Tell, Don't Ask: Refactoring Objects
+- **5:43** GRASP Principles and Law of Demeter: Trade-offs
+- **6:37** GRASP Principles and Law of Demeter: Key Takeaway
+
+## Key takeaways
+
+- **GRASP asks a different question.** SOLID helps you judge a structure. GRASP helps you decide *who should be responsible for this behavior*.
+- **Information Expert.** Give the job to the object that already has the data it needs.
+- **Creator.** Let an object be created by the one that contains it, uses it closely, or holds the data to build it.
+- **Pure Fabrication.** When no domain object is a good home, invent a class for the job. A repository is the familiar example.
+- **Law of Demeter.** Talk to your direct collaborators, not to their collaborators. The fix for the chain above is *tell, don't ask*: ask the order for what you need and let it work out the rest.
+- **There's a trade-off.** Followed blindly, Demeter fills classes with methods that only pass calls along.
+
+## Resources
+
+- Full **Design Principles** series: [YouTube playlist](https://www.youtube.com/playlist?list=PL55symSEWBbMCnSpymmvBoJYxI-o5aRpM)
+- Previous episode: [Composition Over Inheritance and Separation of Concerns](/blog/composition-over-inheritance-and-separation-of-concerns)
+
+For more in this series, visit the [#design-principles tag page](/tags/design-principles) or jump to the [channel uploads list](/videos) for everything else.
