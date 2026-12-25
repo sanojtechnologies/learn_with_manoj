@@ -16,7 +16,7 @@ Built with [Astro](https://astro.build/) + MDX + Tailwind CSS. Ships as 100% sta
 - **RSS feed** at `/rss.xml`, **sitemap** at `/sitemap-index.xml`, `robots.txt`.
 - **Lazy "facade" YouTube embeds** so videos don't tank LCP.
 - **Dark mode** via `prefers-color-scheme`.
-- **GitHub Actions cron** to refresh the YouTube feed every 6 hours.
+- **GitHub Actions cron** that checks for new YouTube uploads every 6 hours and redeploys when there are any.
 
 ---
 
@@ -137,7 +137,7 @@ Frontmatter constraints (see [`src/content.config.ts`](src/content.config.ts)):
 │   ├── list-channel-videos.mjs Enumerate all channel uploads to TSV (one-shot tool)
 │   └── generate-posts.mjs      Batch-generate show-notes MDX from channel videos
 ├── vercel.json                 Production headers (security + cache) for Vercel
-└── .github/workflows/refresh.yml   Cron to redeploy every 6h
+└── .github/workflows/refresh.yml   Checks for new videos every 6h
 ```
 
 ---
@@ -204,25 +204,19 @@ You don't need a custom routing config — Vercel handles Astro's directory-styl
 
 ### Video dates and descriptions
 
-The uploads playlist carries no dates or descriptions, and the RSS feed only covers the newest ~15 videos. Older uploads get their dates from [`src/data/video-dates.json`](src/data/video-dates.json) and a short description (used in the `/videos` structured data) from [`src/data/video-descriptions.json`](src/data/video-descriptions.json). Both files are written by one script, which you refresh on your own machine (YouTube often refuses these lookups from cloud build servers such as Vercel's):
+The uploads playlist carries no dates or descriptions, and the RSS feed only covers the newest ~15 videos. Older uploads get their dates from [`src/data/video-dates.json`](src/data/video-dates.json) and a short description (used in the `/videos` structured data) from [`src/data/video-descriptions.json`](src/data/video-descriptions.json). The same script lists every upload it has seen in [`src/data/video-ids.json`](src/data/video-ids.json). It runs on a schedule (see below), but YouTube often refuses the date lookups from cloud servers, so you can fill in missing dates from your own machine:
 
 ```bash
 npm run videos:dates   # adds any upload missing from the files; existing entries are kept
 ```
 
-New uploads appear in the RSS feed with a date, so run it occasionally to keep the file complete, then commit the result.
+Then commit the result.
 
 ### Auto-refresh for new YouTube uploads
 
-YouTube videos are pulled at **build time**, so a new upload won't appear until the site rebuilds. The GitHub Actions cron at [`.github/workflows/refresh.yml`](.github/workflows/refresh.yml) hits a deploy hook every 6 hours to keep the site fresh without any code push.
+YouTube videos are pulled at **build time**, so a new upload won't appear until the site rebuilds. The GitHub Actions job at [`.github/workflows/refresh.yml`](.github/workflows/refresh.yml) runs `npm run videos:dates` every 6 hours. If there is a new upload, it commits the changed files in `src/data` to `main`, and that push redeploys the site. If there isn't, nothing happens.
 
-**Setup (Vercel):**
-
-1. Vercel project → **Settings** → **Git** → **Deploy Hooks** → **Create Hook** → name it `cron-refresh`, target branch `main` → **Create** → copy the URL.
-2. GitHub repo → **Settings** → **Secrets and variables** → **Actions** → **New repository secret** → name `DEPLOY_HOOK_URL`, value = the URL from step 1.
-3. The cron fires every 6h automatically. To trigger manually: GitHub repo → **Actions** → **Refresh site (YouTube feed sync)** → **Run workflow**.
-
-**Cloudflare Pages:** same flow, but get the hook URL from project → **Settings** → **Builds & deployments** → **Deploy hooks**. Store under the same secret name (`DEPLOY_HOOK_URL`).
+There is nothing to set up: no deploy hook and no secret. To run it right away: GitHub repo → **Actions** → **Refresh site (YouTube feed sync)** → **Run workflow**. If the job fails, GitHub emails you, and the live site stays as it was.
 
 ---
 

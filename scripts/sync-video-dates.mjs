@@ -2,8 +2,11 @@
 // a short description in src/data/video-descriptions.json.
 //
 // The build reads dates and descriptions from the RSS feed (latest ~15
-// uploads) and then from these files. YouTube often refuses per-video lookups from cloud build servers,
-// so run this on your own machine and commit the result:
+// uploads) and then from these files. .github/workflows/refresh.yml runs this
+// every 6 hours and commits any change, which redeploys the site. YouTube often
+// refuses per-video lookups from cloud servers, so every upload seen is also
+// listed in src/data/video-ids.json: a new video is always a change, even
+// before its date is known. To fill in missing dates, run it on your own machine:
 //
 //   npm run videos:dates
 //
@@ -18,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 const CHANNEL_ID = 'UCIBH6NpFY2CMvORLjPix6oQ'; // keep in sync with YT_CHANNEL_ID in src/consts.ts
 const OUT = 'src/data/video-dates.json';
 const OUT_DESC = 'src/data/video-descriptions.json';
+const OUT_IDS = 'src/data/video-ids.json';
 const DESC_MAX = 300;
 const CONCURRENCY = 8;
 
@@ -62,6 +66,9 @@ export async function main() {
     ingest(playlist);
   }
 
+  // The channel always has uploads, so none means YouTube changed its response.
+  if (!ids.length) throw new Error('No uploads found: YouTube may have changed its playlist format');
+
   const missing = ids.filter((id) => !existing[id] || !existingDesc[id]);
   const found = {};
   const foundDesc = {};
@@ -92,6 +99,10 @@ export async function main() {
   const descs = { ...existingDesc, ...foundDesc };
   const sortedDesc = Object.fromEntries(Object.keys(sorted).filter((id) => descs[id]).map((id) => [id, descs[id]]));
   writeFileSync(OUT_DESC, `${JSON.stringify(sortedDesc, null, 2)}\n`);
+
+  const seen = Object.values(readJson(OUT_IDS));
+  const allIds = [...ids.filter((id) => !seen.includes(id)), ...seen];
+  writeFileSync(OUT_IDS, `${JSON.stringify(allIds, null, 2)}\n`);
 
   console.log(
     `${ids.length} uploads: ${Object.keys(sorted).length} dated, ${Object.keys(sortedDesc).length} described, ${failed.length} failed`,

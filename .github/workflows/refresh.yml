@@ -1,19 +1,8 @@
 name: Refresh site (YouTube feed sync)
 
-# Triggers a hosted-deploy hook every 6h so newly uploaded YouTube videos
-# surface on the site without needing a code push. Works with any host that
-# exposes an unauthenticated POST-to-redeploy URL (Vercel, Cloudflare Pages,
-# Netlify, etc.).
-#
-# Setup:
-# 1. In your host's dashboard, create a "Deploy hook" for the production
-#    branch and copy the URL:
-#      - Vercel:           Project → Settings → Git → Deploy Hooks
-#      - Cloudflare Pages: Project → Settings → Builds & deployments → Deploy hooks
-#      - Netlify:          Site → Build & deploy → Build hooks
-# 2. In this GitHub repo → Settings → Secrets and variables → Actions,
-#    add a repository secret named `DEPLOY_HOOK_URL` with that URL.
-# 3. (Optional) Adjust the cron expression below to your preferred cadence.
+# Every 6 hours, looks for new uploads on the YouTube channel. If there are any,
+# it commits them to src/data, and that push makes Vercel redeploy the site.
+# When nothing is new, it commits nothing. No secret or deploy hook is needed.
 
 on:
   schedule:
@@ -22,41 +11,37 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: read
+  contents: write # to push the data files
 
 concurrency:
   group: refresh-deploy
   cancel-in-progress: false
 
 jobs:
-  trigger-deploy:
+  record-new-videos:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      # `secrets` can't be read in a step's `if:`, so this step records
-      # whether the hook is set and the next step checks that output.
-      - name: Verify deploy hook is configured
-        id: hook
-        env:
-          HOOK: ${{ secrets.DEPLOY_HOOK_URL }}
-        run: |
-          if [ -z "${HOOK}" ]; then
-            echo "DEPLOY_HOOK_URL secret is not set; skipping." >&2
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo "Hook configured."
-          echo "configured=true" >> "$GITHUB_OUTPUT"
-
-      - name: Trigger hosted deploy
-        if: steps.hook.outputs.configured == 'true'
-        env:
-          HOOK: ${{ secrets.DEPLOY_HOOK_URL }}
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      # This job can push, so packages don't get to run install scripts.
+      - run: npm ci --ignore-scripts
+      - run: npm run videos:dates
+      - name: Commit new videos
         run: |
           set -euo pipefail
-          http_code=$(curl -sS -o /tmp/resp.json -w '%{http_code}' -X POST "${HOOK}")
-          echo "HTTP ${http_code}"
-          cat /tmp/resp.json || true
-          if [ "${http_code}" -lt 200 ] || [ "${http_code}" -ge 300 ]; then
-            echo "Deploy hook returned non-2xx status." >&2
-            exit 1
+          git add src/data
+          if git diff --cached --quiet; then
+            echo "No new videos."
+            exit 0
           fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Record new YouTube videos'
+          git pull --rebase origin main
+          git push origin HEAD:main

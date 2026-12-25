@@ -11,6 +11,7 @@ const script = fileURLToPath(new URL('../../scripts/sync-video-dates.mjs', impor
 const originalArgv = [...process.argv];
 const DATES = 'src/data/video-dates.json';
 const DESCS = 'src/data/video-descriptions.json';
+const IDS = 'src/data/video-ids.json';
 
 let log: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
@@ -182,7 +183,7 @@ describe('main', () => {
     expect(mkdirSync).toHaveBeenCalledWith('src/data', { recursive: true });
 
     const out = written();
-    expect(Object.keys(out)).toEqual([DATES, DESCS]);
+    expect(Object.keys(out)).toEqual([DATES, DESCS, IDS]);
     expect(out[DATES].endsWith('}\n')).toBe(true);
     expect(JSON.parse(out[DATES])).toEqual({
       newer000000: '2026-03-01T00:00:00.000Z',
@@ -242,10 +243,28 @@ describe('main', () => {
     expect(JSON.parse(written()[DESCS])).toEqual({ aaaaaaaaaaa: 'Added later' });
   });
 
-  it('handles a playlist page without a videos array', async () => {
-    await run({ files: {}, playlist: playlistWith({}), info: () => ({}) });
-    expect(JSON.parse(written()[DATES])).toEqual({});
-    expect(log).toHaveBeenCalledWith('0 uploads: 0 dated, 0 described, 0 failed');
+  it('fails, writing nothing, when the channel seems to have no uploads', async () => {
+    await expect(run({ files: { [IDS]: ['aaaaaaaaaaa'] }, playlist: playlistWith({}), info: () => ({}) })).rejects.toThrow(
+      'No uploads found',
+    );
+    expect(writeFileSync).not.toHaveBeenCalled();
+  });
+
+  it('records a new upload first even when YouTube refuses its date, and keeps the ones seen before', async () => {
+    await run({
+      files: {
+        [DATES]: { old00000000: '2026-01-01T00:00:00.000Z' },
+        [DESCS]: { old00000000: 'Text' },
+        [IDS]: ['old00000000', 'gone0000000'],
+      },
+      playlist: playlistWith({ videos: [{ id: 'new00000000' }, { id: 'old00000000' }] }),
+      info: () => {
+        throw new Error('refused');
+      },
+    });
+    expect(JSON.parse(written()[IDS])).toEqual(['new00000000', 'old00000000', 'gone0000000']);
+    expect(written()[IDS].endsWith(']\n')).toBe(true);
+    expect(JSON.parse(written()[DATES])).toEqual({ old00000000: '2026-01-01T00:00:00.000Z' });
   });
 
   it('writes nothing when the playlist request fails', async () => {
@@ -265,12 +284,13 @@ describe('entry guard', () => {
     const fresh = await import('youtubei.js');
     stubFiles({}, fs as any);
     vi.mocked(fresh.Innertube.create).mockResolvedValue({
-      getPlaylist: async () => ({ videos: [], has_continuation: false }),
+      getPlaylist: async () => ({ videos: [{ id: 'aaaaaaaaaaa' }], has_continuation: false }),
+      getBasicInfo: async () => ({}),
     } as any);
     process.argv = [process.argv[0], script];
     await import('../../scripts/sync-video-dates.mjs');
-    expect(fs.writeFileSync).toHaveBeenCalledTimes(2);
-    expect(log).toHaveBeenCalledWith('0 uploads: 0 dated, 0 described, 0 failed');
+    expect(fs.writeFileSync).toHaveBeenCalledTimes(3);
+    expect(log).toHaveBeenCalledWith('1 uploads: 0 dated, 0 described, 1 failed');
   });
 
   it('does nothing when the file is only imported', async () => {
