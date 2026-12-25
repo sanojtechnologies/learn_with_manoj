@@ -434,3 +434,18 @@ describe('fetchLatestVideos', () => {
     expect(create).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('uploadDate', () => {
+  const at = '2019-01-12T17:45:32.000Z';
+  const fallback = new Date('2019-03-04');
+
+  it("gives the video's recorded upload time, not the post's date", async () => {
+    const { uploadDate } = await load({ dates: { abc: at }, create: vi.fn() });
+    expect(uploadDate('abc', fallback)).toBe(at);
+  });
+
+  it("falls back to the post's date for a video not recorded yet", async () => {
+    const { uploadDate } = await load({ dates: { abc: at }, create: vi.fn() });
+    expect(uploadDate('new', fallback)).toBe('2019-03-04T00:00:00.000Z');
+  });
+});

@@ -8,6 +8,11 @@
       "has": [{ "type": "host", "value": "www.learnwithmanoj.com" }],
       "destination": "https://learnwithmanoj.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/apache-nifi-overview",
+      "destination": "/blog/apache-nifi-tutorial-for-beginners-complete-guide",
+      "permanent": true
     }
   ],
   "headers": [

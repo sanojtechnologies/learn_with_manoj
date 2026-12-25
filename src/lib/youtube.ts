@@ -41,6 +41,11 @@ const parser = new XMLParser({
 // a single round-trip to YouTube instead of re-paginating per page.
 let videoCache: Promise<YouTubeVideo[]> | null = null;
 
+/** When a video went up, as ISO: the recorded time, or the post's date until it is recorded. */
+export function uploadDate(videoId: string, postDate: Date): string {
+  return (recordedDates as Record<string, string>)[videoId] ?? postDate.toISOString();
+}
+
 /**
  * Fetch every upload for a channel. Uses Innertube first, falls back to RSS.
  * Returns videos sorted newest-first. Returns an empty array on total failure

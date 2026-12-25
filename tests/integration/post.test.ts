@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { YT_SUBSCRIBE_URL } from '@/consts';
+import videoDates from '@/data/video-dates.json';
 import {
   $,
   $$,
@@ -80,7 +81,8 @@ describe('src/pages/blog/[slug].astro', () => {
     expect(videos[0].contentUrl).toBe(`https://www.youtube.com/watch?v=${post.youtubeId}`);
     expect(videos[0].embedUrl).toBe(`https://www.youtube.com/embed/${post.youtubeId}`);
     expect(videos[0].name).toBe(post.title);
-    expect(videos[0].uploadDate).toBe(isoDate(post));
+    const recorded = (videoDates as Record<string, string>)[post.youtubeId];
+    expect(videos[0].uploadDate).toBe(recorded ?? isoDate(post));
   });
 
   it.each(each)('%s: every JSON-LD block parses and none offers a SearchAction', (slug) => {

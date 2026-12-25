@@ -13,7 +13,7 @@ import {
 import { formatDate, getPublishedPosts, postUrl, readingTime, tagUrl, type Post } from '@/lib/posts';
 import { seriesEpisodes, seriesOf } from '@/lib/series';
 import { codeParts, opensWithDescription } from '@/lib/text';
-import { fetchLatestVideos } from '@/lib/youtube';
+import { fetchLatestVideos, uploadDate } from '@/lib/youtube';
 import { YT_CHANNEL_ID } from '@/consts';
 
 interface Props {
@@ -64,7 +64,7 @@ const jsonLd = [
         videoId: data.youtubeId,
         name: data.title,
         description: data.description,
-        uploadDate: data.pubDate.toISOString(),
+        uploadDate: uploadDate(data.youtubeId, data.pubDate),
       })
     : null,
 ];

@@ -190,4 +190,21 @@ describe('stylesheet', () => {
     expect(css).toMatch(/\(max-width:\s*60rem\)/u);
     expect(css).not.toMatch(/\(width\s*[<>]/u);
   });
+
+  it('lets long code in a table wrap, so tables fit on a phone', () => {
+    const css = walk(DIST).filter((f) => f.endsWith('.css')).map(readDist).join('\n');
+    expect(css).toMatch(/\.prose :where\(td code\)[^{]*\{\s*overflow-wrap:\s*anywhere/u);
+  });
+});
+
+describe('redirects', () => {
+  const { redirects } = JSON.parse(readFileSync('vercel.json', 'utf8')) as {
+    redirects: { source: string; destination: string; permanent: boolean }[];
+  };
+
+  it('sends the old NiFi link from the video descriptions to the guide', () => {
+    const rule = redirects.find((r) => r.source === '/apache-nifi-overview');
+    expect(rule).toMatchObject({ permanent: true });
+    expect(loadPosts().map(postHref)).toContain(rule!.destination);
+  });
 });

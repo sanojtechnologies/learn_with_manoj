@@ -1,0 +1,224 @@
+---
+title: "Apache NiFi Tutorial for Beginners: The Complete Guide"
+description: "Learn Apache NiFi from scratch: FlowFiles, processors, connections, back pressure, process groups and more, with 20 short videos and notes on NiFi 2."
+pubDate: 2019-03-04
+updatedDate: 2026-12-25
+tags:
+  - apache-nifi
+  - data-engineering
+  - beginners
+youtubeId: VVnFt54jUQ8
+---
+
+Apache NiFi is an open-source framework for moving data. It can take almost any kind of data from almost any source and deliver it to almost any destination, and you build the route by connecting boxes on a screen instead of writing a program.
+
+This guide goes with my 20-part [Apache NiFi video series](https://www.youtube.com/playlist?list=PL55symSEWBbMBSnNW_Aboh2TpYkNIFMgb). Every part is short, and the whole series takes about an hour and a half. Read a section, then watch the parts linked under it.
+
+> **Which version is this for?** I recorded the videos in 2019 with NiFi 1. The current version is NiFi 2, and version 1 is no longer supported. The core ideas are the same, but installing, templates and the registry have changed. Each section says what is different today.
+
+## What changed since the videos
+
+| In the videos (NiFi 1) | Today (NiFi 2) |
+| --- | --- |
+| Runs on Java 8 | Needs Java 21 |
+| Opens at `http://localhost:8080/nifi` with no login | Opens at `https://localhost:8443/nifi` with a username and password |
+| Templates save and share a flow | Templates are gone. Flow definitions (JSON files) replace them |
+| NiFi Registry stores flow versions | Registry still works but is deprecated. NiFi can now use GitHub, GitLab, Bitbucket or Azure DevOps |
+
+## Data flows, pipelines and ETL
+
+A **data flow** is the path data takes from one system to another. A **data pipeline** is the set of steps that moves it along that path. **ETL** is one common kind of pipeline: *extract* the data from a source, *transform* it into the shape you need, and *load* it into a destination.
+
+You could write a script for each of these. The trouble starts later, when the source goes offline, the destination slows down, or someone asks what happened to one particular file. A framework gives you queues, retries, monitoring and a history of the data without building them yourself.
+
+NiFi is based on **flow-based programming**: small, independent steps, each doing one job, connected so that data flows from one to the next.
+
+- Part 1 (0:48): [Course introduction](https://www.youtube.com/watch?v=VVnFt54jUQ8)
+- Part 2 (2:33): [What is a data flow, data pipeline and ETL?](https://www.youtube.com/watch?v=t-MSgnZ5dnw)
+- Part 3 (3:20): [Why should we use a framework for data flow?](https://www.youtube.com/watch?v=M6r8T87K1Og)
+- Part 4 (1:32): [What is Apache NiFi?](https://www.youtube.com/watch?v=H5JuPsLbF0A)
+
+## Installing NiFi
+
+The videos install NiFi 1. For NiFi 2, the steps are:
+
+1. Install **Java 21**.
+2. Download the NiFi Standard binary from the [official download page](https://nifi.apache.org/download/) and unzip it. On a Mac you can run `brew install nifi` instead.
+3. Start it from the folder you unzipped.
+
+On Mac or Linux:
+
+```bash
+./bin/nifi.sh start
+```
+
+On Windows:
+
+```powershell
+.\bin\nifi.cmd start
+```
+
+4. Open `https://localhost:8443/nifi`. The browser warns you about the certificate, because NiFi creates its own the first time it starts. That is expected on your own machine.
+5. Log in. NiFi generates a username and password on first start and writes them to `logs/nifi-app.log`. Search that file for `Generated Username` and `Generated Password`.
+
+To choose your own login on Mac or Linux, run this and then restart NiFi:
+
+```bash
+./bin/nifi.sh set-single-user-credentials <username> <password>
+```
+
+If NiFi doesn't start, check your Java version first. If the page doesn't open, make sure you typed `https` and port `8443`, not the `8080` you see in the videos.
+
+- Part 5 (3:39): [Installing NiFi on Mac or Linux](https://www.youtube.com/watch?v=JoSugPjJnPU)
+- Part 6 (3:12): [Installing NiFi on Windows](https://www.youtube.com/watch?v=ydhcxBNJ6Fs)
+
+## The interface and the core terms
+
+You work on a **canvas**. You drag components onto it, connect them and start them. NiFi saves every change as you make it, so there is no save button. NiFi 2 has a redesigned interface, so buttons may not look the way they do in the videos.
+
+Six terms cover most of what you'll see:
+
+| Term | What it is |
+| --- | --- |
+| **FlowFile** | One piece of data moving through NiFi |
+| **Processor** | A step that does one specific task |
+| **Connection** | The link between two steps, which also acts as a queue |
+| **Process group** | Several components grouped into one box |
+| **Input and output ports** | How data enters and leaves a process group |
+| **Controller service** | Shared settings that many processors can use, such as a database connection |
+
+- Part 7 (3:38): [The NiFi user interface](https://www.youtube.com/watch?v=INNh49QLo3I)
+- Part 8 (4:59): [Core NiFi terminology](https://www.youtube.com/watch?v=0j9oWPlpJkY)
+
+## FlowFiles
+
+Data moves through NiFi as FlowFiles. A FlowFile has two parts:
+
+- **Content**: the data itself. It can be CSV, JSON, XML, plain text, an image or any other bytes.
+- **Attributes**: key-value pairs that describe the data, such as `filename`, `path` and `uuid`.
+
+Think of a parcel. The content is what's inside the box, and the attributes are the label. NiFi can often decide where a parcel goes by reading the label, without opening the box.
+
+That is why NiFi can handle almost any format: moving a FlowFile doesn't require understanding what's in it.
+
+- Part 9 (2:32): [More on FlowFiles](https://www.youtube.com/watch?v=BRTt0rSpk-k)
+
+## Processors
+
+A processor does one job. `GetFile` reads files from a folder, and `PutFile` writes files to one. NiFi comes with hundreds of them, and you can write your own if none fits.
+
+It helps to think of them in groups:
+
+| Job | Examples |
+| --- | --- |
+| Bring data in | `GetFile`, `ListFile`, `FetchS3Object`, `ConsumeKafka` |
+| Send data out | `PutFile`, `PutS3Object`, `PublishKafka` |
+| Work with databases | `ExecuteSQL`, `PutSQL`, `PutDatabaseRecord` |
+| Change content | `ReplaceText`, `ConvertRecord`, `JoltTransformJSON` |
+| Split and merge | `SplitText`, `SplitJson`, `MergeContent` |
+| Work with attributes | `UpdateAttribute`, `ExtractText`, `EvaluateJsonPath` |
+| Choose a route | `RouteOnAttribute` |
+| Call a web API | `InvokeHTTP` |
+| Test and debug | `GenerateFlowFile`, `LogAttribute` |
+
+One thing to watch: `GetFile` removes the original file by default. For testing, you can set **Keep Source File** to `true`, but NiFi will then pick up the same file again and again until you stop the processor.
+
+- Part 10 (4:31): [Types of processors in NiFi](https://www.youtube.com/watch?v=Rno_WMgam0A)
+
+## Connections and relationships
+
+When a processor finishes with a FlowFile, it sends it to a **relationship**, which is a named outcome. Many processors have `success` and `failure`.
+
+Every relationship must go somewhere before the processor can run. You have two choices:
+
+- **Connect it** to another component.
+- **Auto-terminate it**, which means NiFi drops the FlowFile there because the work is done.
+
+Be careful about auto-terminating `failure`. It makes the warning disappear, but failed data disappears with it. Sending failures to a place where you can look at them is safer.
+
+- Part 11 (8:06): [Processor configuration, connections and relationships](https://www.youtube.com/watch?v=wIWHPREyJqo)
+
+## Queues and back pressure
+
+Each connection is a queue. If one processor is fast and the next is slow, FlowFiles wait in between.
+
+**Back pressure** stops that queue from growing forever. Each connection has two limits, and by default they are **10,000 FlowFiles** or **1 GB** of data. When a queue reaches either one, NiFi stops running the processor that feeds it until there is room again.
+
+A full queue is a useful clue: the problem is usually the step *after* the queue, not the one before it. You can right-click a connection and choose **List queue** to see what is waiting.
+
+- Part 12 (7:07): [Connection queue and back pressure](https://www.youtube.com/watch?v=CDgknUKoZTY)
+
+## Attributes and the Expression Language
+
+The **Expression Language** lets you use attributes inside a processor's settings. An expression starts with `${` and ends with `}`:
+
+| Expression | Result |
+| --- | --- |
+| `${filename}` | The file's name |
+| `${filename:toUpper()}` | The name in capital letters |
+| `${filename:substringBefore('.')}` | The part before the first dot |
+| `${filename:endsWith('.csv')}` | `true` if the name ends in `.csv` |
+| `${now():format('yyyy-MM-dd')}` | Today's date, such as `2026-12-25` |
+
+The colon passes the value on the left to the function on the right, and you can chain several. For example, a `PutFile` folder set to `/data/${now():format('yyyy-MM-dd')}` sorts files into a new folder each day.
+
+The Expression Language reads **attributes**, not content. To use a value from inside the data, copy it into an attribute first with `ExtractText` (for text) or `EvaluateJsonPath` (for JSON).
+
+- Part 13 (10:42): [Working with attributes and content](https://www.youtube.com/watch?v=fb0JdkwiaiM)
+- Part 14 (5:44): [Working with the Expression Language](https://www.youtube.com/watch?v=73hyVbZuPl8)
+- Part 15 (4:40): [More Expression Language functions](https://www.youtube.com/watch?v=dF7XVDWe248)
+
+## Process groups, templates and funnels
+
+**Process groups** keep a large flow readable. Put related processors in one group and give it a clear name, much like moving code into a function. Data enters through an **input port** and leaves through an **output port**.
+
+**Templates** were the NiFi 1 way to save part of a flow and use it again. NiFi 2 removed them, so treat Part 17 as history. Instead, right-click a process group and download its **flow definition**, a JSON file you can keep as a backup or share.
+
+**Funnels** combine several connections into one. They keep the canvas tidy, and they let you set the priority of all that data in one place.
+
+- Part 16 (8:09): [Process groups, input ports and output ports](https://www.youtube.com/watch?v=-EN42_YMrOU)
+- Part 17 (4:06): [Working with templates](https://www.youtube.com/watch?v=UZvY6ql4UjY) (NiFi 1 only)
+- Part 18 (3:56): [Working with funnels](https://www.youtube.com/watch?v=qMUS28Y8Pro)
+
+## Monitoring and version control
+
+NiFi gives you several ways to see what is happening:
+
+- **Status on each component** shows how much data went in and out recently.
+- **Bulletins** are warnings and errors that appear on the component that raised them. The Bulletin Board lists them all.
+- **The Summary page** puts every component in one table.
+- **Data provenance** is the history of each FlowFile: where it came from, what changed it and where it went. It's the best answer to "what happened to this file?"
+
+For versions, Part 20 introduces **NiFi Registry**, which stores the history of your flows. It still works with NiFi 2, but the project deprecated it in 2026 and plans to remove it in NiFi 3. If you're starting now, connect NiFi to a Git service instead.
+
+- Part 19 (4:29): [Monitoring NiFi](https://www.youtube.com/watch?v=ZxYGam5q2YE)
+- Part 20 (2:14): [Overview of NiFi Registry](https://www.youtube.com/watch?v=gUlOvjRLmGw)
+
+## Build your first flow
+
+Try this once NiFi is running. It creates a small file every ten seconds and saves it to a folder.
+
+1. Drag a processor onto the canvas and choose `GenerateFlowFile`. Set **Custom Text** to `Hello NiFi` and **Run Schedule** to `10 sec`.
+2. Add a `PutFile` processor. Set **Directory** to an empty folder, such as `/tmp/nifi-demo`.
+3. Drag a connection from `GenerateFlowFile` to `PutFile` and tick `success`.
+4. In `PutFile`, auto-terminate `success`. Leave `failure` for the next step.
+5. Add a `LogAttribute` processor, connect `failure` from `PutFile` to it, and auto-terminate its `success`.
+6. Start all three and look in your folder.
+
+Then stop `PutFile` and leave the others running. You'll see FlowFiles collect in the queue. Start it again and watch the queue empty. That is the main idea of NiFi in one small flow.
+
+## Key takeaways
+
+- **FlowFiles carry the data.** Content is the data, and attributes describe it.
+- **Processors do one job each**, and connections between them are queues.
+- **Back pressure protects your system** when one step is slower than another.
+- **Don't drop failures silently.** Send them somewhere you can see them.
+- **Start new projects on NiFi 2**, with Java 21, flow definitions and Git.
+
+## Resources
+
+- Full **Apache NiFi** series: [YouTube playlist](https://www.youtube.com/playlist?list=PL55symSEWBbMBSnNW_Aboh2TpYkNIFMgb)
+- Official guides: [NiFi documentation](https://nifi.apache.org/documentation/guides/)
+- Moving from version 1: [NiFi migration guidance](https://cwiki.apache.org/confluence/display/NIFI/Migration+Guidance)
+
+For everything else on the channel, see the [videos page](/videos).
