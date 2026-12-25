@@ -68,7 +68,7 @@ describe('src/pages/index.astro', () => {
   describe('series panels', () => {
     const keys = Object.keys(SERIES_TAGS);
 
-    it('has three tabs, each controlling its own panel', () => {
+    it('has a tab per series, each controlling its own panel', () => {
       const tabs = $$(home(), '[role="tab"]');
       expect(tabs.map((t) => t.id)).toEqual(keys.map((k) => `tab-${k}`));
       expect(tabs.map((t) => t.getAttribute('aria-controls'))).toEqual(keys.map((k) => `panel-${k}`));
@@ -78,10 +78,10 @@ describe('src/pages/index.astro', () => {
 
     it('starts with only the first tab selected and its panel shown', () => {
       const tabs = $$(home(), '[role="tab"]');
-      expect(tabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false']);
-      expect(tabs.map((t) => t.getAttribute('tabindex'))).toEqual(['0', '-1', '-1']);
+      expect(tabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false', 'false']);
+      expect(tabs.map((t) => t.getAttribute('tabindex'))).toEqual(['0', '-1', '-1', '-1']);
       const panels = $$(home(), '[role="tabpanel"]');
-      expect(panels.map((p) => p.classList.contains('is-active'))).toEqual([true, false, false]);
+      expect(panels.map((p) => p.classList.contains('is-active'))).toEqual([true, false, false, false]);
       for (const [i, panel] of panels.entries()) expect(panel.getAttribute('aria-labelledby')).toBe(tabs[i].id);
     });
 

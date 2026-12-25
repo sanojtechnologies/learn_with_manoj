@@ -72,20 +72,20 @@ describe('client scripts: series tabs on the homepage', () => {
 
   it('starts on the first tab', () => {
     const s = state(load('/'));
-    expect(s.tabs).toHaveLength(3);
-    expect(s.selected).toEqual(['true', 'false', 'false']);
-    expect(s.active).toEqual([true, false, false]);
+    expect(s.tabs).toHaveLength(4);
+    expect(s.selected).toEqual(['true', 'false', 'false', 'false']);
+    expect(s.active).toEqual([true, false, false, false]);
   });
 
   it('switches panel when a tab is clicked', () => {
     const page = load('/');
     click(page, state(page).tabs[2]);
     const s = state(page);
-    expect(s.selected).toEqual(['false', 'false', 'true']);
-    expect(s.tabindex).toEqual([-1, -1, 0]);
-    expect(s.active).toEqual([false, false, true]);
+    expect(s.selected).toEqual(['false', 'false', 'true', 'false']);
+    expect(s.tabindex).toEqual([-1, -1, 0, -1]);
+    expect(s.active).toEqual([false, false, true, false]);
     click(page, s.tabs[1]);
-    expect(state(page).active).toEqual([false, true, false]);
+    expect(state(page).active).toEqual([false, true, false, false]);
   });
 
   it('moves to the next tab with ArrowRight and focuses it', () => {
@@ -93,19 +93,19 @@ describe('client scripts: series tabs on the homepage', () => {
     const { tabs } = state(page);
     key(page, tabs[0], 'ArrowRight');
     const s = state(page);
-    expect(s.selected).toEqual(['false', 'true', 'false']);
-    expect(s.active).toEqual([false, true, false]);
-    expect(s.focused).toEqual([false, true, false]);
-    expect(s.tabindex).toEqual([-1, 0, -1]);
+    expect(s.selected).toEqual(['false', 'true', 'false', 'false']);
+    expect(s.active).toEqual([false, true, false, false]);
+    expect(s.focused).toEqual([false, true, false, false]);
+    expect(s.tabindex).toEqual([-1, 0, -1, -1]);
   });
 
   it('wraps around at both ends with the arrow keys', () => {
     const page = load('/');
     const { tabs } = state(page);
     key(page, tabs[0], 'ArrowLeft');
-    expect(state(page).selected).toEqual(['false', 'false', 'true']);
-    key(page, tabs[2], 'ArrowRight');
-    expect(state(page).selected).toEqual(['true', 'false', 'false']);
+    expect(state(page).selected).toEqual(['false', 'false', 'false', 'true']);
+    key(page, tabs[3], 'ArrowRight');
+    expect(state(page).selected).toEqual(['true', 'false', 'false', 'false']);
   });
 
   it('moves to the previous tab with ArrowLeft', () => {
@@ -113,8 +113,8 @@ describe('client scripts: series tabs on the homepage', () => {
     const { tabs } = state(page);
     click(page, tabs[2]);
     key(page, tabs[2], 'ArrowLeft');
-    expect(state(page).selected).toEqual(['false', 'true', 'false']);
-    expect(state(page).focused).toEqual([false, true, false]);
+    expect(state(page).selected).toEqual(['false', 'true', 'false', 'false']);
+    expect(state(page).focused).toEqual([false, true, false, false]);
   });
 
   it('jumps to the last tab with End and the first with Home', () => {
@@ -122,13 +122,13 @@ describe('client scripts: series tabs on the homepage', () => {
     const { tabs } = state(page);
     key(page, tabs[0], 'End');
     let s = state(page);
-    expect(s.selected).toEqual(['false', 'false', 'true']);
-    expect(s.active).toEqual([false, false, true]);
-    expect(s.focused).toEqual([false, false, true]);
-    key(page, tabs[2], 'Home');
+    expect(s.selected).toEqual(['false', 'false', 'false', 'true']);
+    expect(s.active).toEqual([false, false, false, true]);
+    expect(s.focused).toEqual([false, false, false, true]);
+    key(page, tabs[3], 'Home');
     s = state(page);
-    expect(s.selected).toEqual(['true', 'false', 'false']);
-    expect(s.focused).toEqual([true, false, false]);
+    expect(s.selected).toEqual(['true', 'false', 'false', 'false']);
+    expect(s.focused).toEqual([true, false, false, false]);
   });
 
   it('ignores other keys and lets them through', () => {
@@ -136,7 +136,7 @@ describe('client scripts: series tabs on the homepage', () => {
     const { tabs } = state(page);
     const notPrevented = key(page, tabs[0], 'a');
     expect(notPrevented).toBe(true);
-    expect(state(page).selected).toEqual(['true', 'false', 'false']);
+    expect(state(page).selected).toEqual(['true', 'false', 'false', 'false']);
   });
 
   it('stops the default action for the keys it handles', () => {

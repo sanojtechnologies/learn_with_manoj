@@ -7,7 +7,7 @@
 /* Hallmark · dismissed 50 · .video-title sets overflow-wrap: break-word and min-width: 0 below; the static HTML pass cannot see it */
 /* Hallmark · dropped #start-here-heading · the three Start here cards became "Start here" markers inside each series syllabus on the homepage */
 /* Hallmark · waive 49b · the wrapping links are episode titles in the syllabus, rows and video cards, each its whole list item, never a nav, footer or tab label · the titles are the channel's real YouTube episode titles, kept word for word so they match the videos; a long title wraps like a heading rather than being cut */
-/* Hallmark · dismissed F25 · the words hidden on a phone are the other two series panels, which the tab strip above them opens; at 80rem the three panels simply sit side by side */
+/* Hallmark · dismissed F25 · the words hidden on a phone are the other series panels, which the tab strip above them opens; at 80rem the panels simply sit side by side */
 /* Hallmark · dismissed 77 · the blog, videos, topics, tag, about and article pages are index and reading pages with a page head over one long list or article, not landing pages with six to nine sections */
 /* Hallmark · waive 79 · on the blog, videos, topics, tag, about and article pages the list, prose or player starts 40 to 80px under the page head, inside the head's own wrapper, so the check measures to the footer instead · each of those pages is a Banner: a short head with its first content above the fold, as the 1440 screenshots show */
 /* Hallmark · finish-review: subagent · 8 findings · 7 resolved, 1 kept (the footer's All rights reserved, legal text, dismissed 19) · gap: four System Design titles are cut mid-parenthesis in their front matter, the owner's to restore */
@@ -148,6 +148,7 @@ main .section:last-child { padding-bottom: 0; }
 /* ---------- Series: switcher holding a syllabus ---------- */
 .series-tabs { display: none; gap: var(--space-2xs); margin-bottom: var(--space-xl); border-bottom: var(--rule-hair) solid var(--color-rule); overflow-x: auto; scrollbar-width: none; }
 .js .series-tabs { display: flex; }
+@media (max-width: 40rem) { .js .series-tabs { flex-wrap: wrap; } }
 .series-tabs button { appearance: none; border: 0; background: none; padding: var(--space-sm) var(--space-md); font-size: var(--text-md); color: var(--color-ink-2); cursor: pointer; white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; transition: color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
 .series-tabs button:hover { color: var(--color-ink); }
 .series-tabs button:active { color: var(--color-accent); }
@@ -355,10 +356,10 @@ strong, b { font-weight: 600; }
 .syllabus-more summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .syllabus-more > .syllabus { border-top: 0; }
 
-/* Wide screens: all three series side by side, no tabs. */
+/* Wide screens: all four series side by side, no tabs. */
 @media (min-width: 80rem) {
   .js .series-tabs, .series-tabs { display: none; }
-  .series { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
+  .series { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
   .series { row-gap: 0; }
   /* Each panel shares two rows with its neighbours, so the three lists start on one line. */
   .series-panel, .js .series-panel:not(.is-active) { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--space-lg); }

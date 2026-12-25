@@ -141,8 +141,8 @@ describe('seriesEpisodes', () => {
 });
 
 describe('SERIES', () => {
-  it('defines the three channel series', () => {
-    expect(SERIES.map((s) => s.slug)).toEqual(['system-design', 'design-patterns', 'ai']);
+  it('defines the four channel series', () => {
+    expect(SERIES.map((s) => s.slug)).toEqual(['system-design', 'design-patterns', 'design-principles', 'ai']);
     expect(ai.tags).toEqual(['ai-masterclass', 'ai-explained']);
   });
 });

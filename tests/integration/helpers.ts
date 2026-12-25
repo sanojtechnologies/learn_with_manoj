@@ -150,6 +150,7 @@ export const postsWithVideo = (): PostSource[] => loadPosts().filter((p) => p.yo
 export const SERIES_TAGS: Record<string, { label: string; tags: string[] }> = {
   'system-design': { label: 'System Design', tags: ['system-design'] },
   'design-patterns': { label: 'Design Patterns', tags: ['design-patterns'] },
+  'design-principles': { label: 'Design Principles', tags: ['design-principles'] },
   ai: { label: 'AI', tags: ['ai-masterclass', 'ai-explained'] },
 };
 
