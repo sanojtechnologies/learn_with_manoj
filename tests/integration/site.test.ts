@@ -219,3 +219,18 @@ describe('series starting points', () => {
     expect($(first!, 'a').getAttribute('href')).toBe(`/blog/${def.start}`);
   });
 });
+
+describe('links between episodes', () => {
+  const byVideo = new Map(loadPosts().filter((p) => p.youtubeId).map((p) => [p.youtubeId!, postHref(p)]));
+
+  it('never sends a reader to YouTube for an episode that has a post here', () => {
+    const wrong = loadPosts().flatMap((post) =>
+      $$(dom(postHref(post)), '.prose li')
+        .filter((li) => /^(Previous|Next) episode:/u.test(text(li)))
+        .flatMap((li) => $$(li, 'a').map((a) => a.getAttribute('href')!))
+        .filter((href) => byVideo.has(href.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/u)?.[1] ?? ''))
+        .map((href) => `${post.file}: ${href}`),
+    );
+    expect(wrong).toEqual([]);
+  });
+});
