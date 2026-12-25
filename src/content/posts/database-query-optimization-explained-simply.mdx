@@ -1,0 +1,76 @@
+---
+title: "Database Query Optimization Explained Simply"
+description: "Why SQL queries get slow and how to fix them: 22 practical rules covering indexes, WHERE clauses, joins, pagination, caching and monitoring."
+pubDate: 2026-03-15
+tags:
+  - databases
+  - backend
+youtubeId: OWW4mmo9NSA
+---
+
+Most slow queries work perfectly on a small table. Then the table grows, and a page that loaded instantly takes ten seconds. This video covers 22 rules for finding and fixing the cause, and a [shorter companion video](https://www.youtube.com/watch?v=pXEgxmSRF1k) introduces the main ideas.
+
+## Start by measuring
+
+Before you change anything, ask the database what it's doing. Put `EXPLAIN` in front of the query to see its plan. If it reads a whole large table to return a few rows, you've probably found the problem.
+
+## Write leaner queries
+
+- **Rule 1: Slim down your queries.** Handle rows in batches, not one at a time.
+- **Rule 2: Avoid `SELECT *`.** Ask only for the columns you use.
+- **Rule 6: Write precise `WHERE` clauses.** Filter as early and as tightly as you can.
+- **Rule 11: Load a page at a time.** Nobody reads 50,000 rows.
+- **Rule 12: Watch your joins.** Join on indexed columns, and only the tables you need.
+- **Rule 18: Make fewer round trips.** One query for 100 rows beats 100 queries for one.
+- **Rule 20: Choose where to sort.** Let the database sort when an index helps or you only need the first few rows.
+
+## Help your indexes help you
+
+- **Rule 4: Use indexes** on the columns you filter and join on.
+- **Rule 5: Don't add too many.** Every index makes writes slower.
+- **Rule 7: Match data types.** Comparing text with a number can stop an index from being used.
+- **Rule 8: Keep functions off indexed columns.**
+- **Rule 9: Be careful with `NOT IN` and `!=`.** They usually match most of the table.
+- **Rule 10: Avoid a wildcard at the start of `LIKE`.** `'smith%'` can use a normal index, but `'%smith'` can't.
+
+Rule 8 is easy to miss. Both of these find orders from 2026, but only the second can use a normal index on `created_at`:
+
+```sql
+-- Slow: the function runs on every row
+SELECT id, total FROM orders WHERE YEAR(created_at) = 2026;
+
+-- Fast: a plain range
+SELECT id, total FROM orders
+WHERE created_at >= '2026-01-01' AND created_at < '2027-01-01';
+```
+
+`NOT IN` has a second trap. If the list comes from a subquery and contains a single `NULL`, you get no rows at all. `NOT EXISTS` is safer.
+
+## Take load off the database
+
+- **Rule 3: Archive old data** you rarely read.
+- **Rule 13: Separate reads from writes (CQRS)** when they need very different things.
+- **Rule 14: Cache** results that are read often and change rarely, with Redis or Memcached.
+- **Rule 17: Spread reads** across copies of the database with a load balancer.
+- **Rule 19: Don't use queues to hide a problem.** A queue smooths out a spike, but it won't fix a slow query.
+
+## Prepare for bad days
+
+- **Rule 15: Set query timeouts**, so one bad query can't hold everything up.
+- **Rule 16: Retry gently.** Wait longer between attempts, or retries will make an overload worse.
+- **Rule 21: Monitor everything**, starting with the slow query log.
+- **Rule 22: Cut false alarms.** People stop reading alerts that are usually wrong.
+
+## Key takeaways
+
+- **Measure first.** `EXPLAIN` beats guessing.
+- **Fix the query and its indexes before adding anything new.** A cache or a replica in front of a bad query only delays the problem.
+- **Test with realistic data.** A query that is fast on 100 rows tells you very little.
+
+## Resources
+
+- Shorter companion video: [Why Your Database Queries Are So Slow?](https://www.youtube.com/watch?v=pXEgxmSRF1k)
+- Playlist: [Database Query Optimization](https://www.youtube.com/playlist?list=PL55symSEWBbMibOOj0ZS586D8im16Stga)
+- Related: [Database sharding and indexing](/blog/database-sharding-indexing-how-big-apps-scale-their-data) and [how caching works](/blog/caching-explained-how-apps-stay-fast-under-heavy-load)
+
+For more on this topic, visit the [#databases tag page](/tags/databases) or jump to the [channel uploads list](/videos) for everything else.

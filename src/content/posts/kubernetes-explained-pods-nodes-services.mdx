@@ -1,0 +1,69 @@
+---
+title: "Kubernetes Explained in 9 Minutes - Pods, Nodes, Services & More"
+description: "Kubernetes from scratch: containers, pods, nodes, clusters, namespaces, services and Ingress, what each one does, and how they fit together."
+pubDate: 2026-03-12
+tags:
+  - kubernetes
+  - devops
+  - beginners
+youtubeId: sKv601iCwjY
+---
+
+Running one container is easy. Running hundreds across many machines, restarting the ones that crash and sending traffic to the right place is not. Kubernetes does that work: you describe what you want running, and it keeps things that way.
+
+## What's in the video (8m 56s)
+
+- **0:00** Introduction - Kubernetes Fundamentals
+- **1:45** What are Containers in Kubernetes?
+- **2:37** What are Pods in Kubernetes?
+- **3:20** What are Nodes in Kubernetes?
+- **3:59** What are Clusters in Kubernetes?
+- **4:57** What is a Namespace in Kubernetes?
+- **5:56** What are Services in Kubernetes?
+- **6:24** Types of Services in Kubernetes - ClusterIP, NodePort, LoadBalancer, ExternalName
+- **6:40** What is Ingress in Kubernetes?
+- **7:05** How Ingress works in Kubernetes?
+- **7:28** More Kubernetes (K8s) Lingo - ConfigMaps, Secrets, Volumes and kubectl
+- **7:55** Summary & Wrap-up - Kubernetes Fundamentals
+
+## From smallest to largest
+
+| Term | What it is |
+| --- | --- |
+| **Container** | Your app, packaged with everything it needs to run |
+| **Pod** | The smallest thing Kubernetes runs: one or more containers that share a network address |
+| **Node** | A machine, real or virtual, that runs pods |
+| **Cluster** | All the nodes, plus the control plane that manages them |
+| **Namespace** | A way to divide one cluster, for example by team or project |
+
+## Reaching your app
+
+Pods come and go, and their addresses change. A **Service** gives a group of pods one stable address:
+
+| Type | Who can reach it |
+| --- | --- |
+| **ClusterIP** (default) | Only things inside the cluster |
+| **NodePort** | Anyone who can reach a node, on a fixed port |
+| **LoadBalancer** | The outside world, through a load balancer |
+| **ExternalName** | Points to a DNS name outside the cluster |
+
+**Ingress** sits in front of your services and routes web traffic by host name or path, so `/api` and `/shop` can go to different places.
+
+> **Worth knowing:** Ingress still works, but its features are frozen, and the Kubernetes project now recommends **Gateway** instead. Learn Ingress to understand existing clusters, and look at the Gateway API for new ones.
+
+## Key takeaways
+
+- **You describe the result, not the steps.** Ask for three copies, and Kubernetes replaces any that fail.
+- **Don't get attached to pods.** They're meant to be replaced, so keep important data in a volume or a database.
+- **ConfigMaps hold settings, Secrets hold passwords and keys.** Secrets aren't encrypted by default, so limit who can read them and turn on encryption.
+- **`kubectl` is how you talk to the cluster.** Start with `kubectl get pods` and `kubectl describe pod`.
+- **Small apps may not need it.** One server or a managed platform is often enough.
+
+## Resources
+
+- More like this: [Kubernetes & DevOps playlist](https://www.youtube.com/playlist?list=PL55symSEWBbP72-ILIVVzyJizgRkn7E6h)
+- Related: [How load balancing works](/blog/how-load-balancing-works-round-robin-least-connections-more) and [monolith vs microservices](/blog/monolith-vs-microservices-which-architecture-should-you-choose)
+- [Kubernetes documentation](https://kubernetes.io/docs/)
+- [Gateway API](https://gateway-api.sigs.k8s.io/)
+
+For more on this topic, visit the [#kubernetes tag page](/tags/kubernetes) or jump to the [channel uploads list](/videos) for everything else.

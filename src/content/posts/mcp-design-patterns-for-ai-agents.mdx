@@ -1,0 +1,64 @@
+---
+title: "Mastering Model Context Protocol (MCP) - The Best Design Patterns for AI Agents"
+seoTitle: "MCP Design Patterns: 6 Ways to Connect AI Agents"
+description: "Six ways to connect AI agents to your systems with MCP, from a direct API wrapper to event-driven and hierarchical setups, and how to choose between them."
+pubDate: 2026-03-17
+tags:
+  - ai
+  - mcp
+  - ai-agents
+  - architecture
+youtubeId: "25XxJTj59Pc"
+---
+
+Once you know [how MCP works](/blog/mcp-architecture-explained-hosts-clients-servers-json-rpc), the next question is how to arrange it. Should each API get its own server? Should one tool call do five things? This video compares six patterns for connecting AI agents to real systems.
+
+## What's in the video (8m 7s)
+
+- **0:00** Introduction to Model Context Protocol (MCP) Design Patterns
+- **1:55** 1. Direct API Wrapper Pattern
+- **2:55** 2. Composite Service Pattern
+- **3:38** 3. MCP-to-Agent Pattern
+- **4:15** 4. Hierarchical MCP Pattern
+- **5:31** 5. Event-Driven Integration Pattern
+- **6:09** 6. Local Resource Access Pattern
+- **6:52** Summary & Which one should you choose?
+
+## The six patterns
+
+| Pattern | How it works | Good for |
+| --- | --- | --- |
+| **Direct API wrapper** | Each tool maps to one API call | Simple, well-defined APIs |
+| **Composite service** | One tool combines several API calls | Tasks that always need the same steps |
+| **MCP-to-agent** | A tool hands the work to another agent | Work that needs a specialist |
+| **Hierarchical MCP** | One server sits in front of several others | Large systems with many teams |
+| **Event-driven integration** | A call starts work that finishes later | Slow or background jobs |
+| **Local resource access** | A server on your machine reads local files | Private files and developer tools |
+
+## Key takeaways
+
+- **Start with the direct wrapper.** It's the easiest to build, test and debug. Move on when you have a reason to.
+- **Combine calls that always go together.** If an agent makes the same three calls every time, one composite tool is faster and leaves less room for mistakes.
+- **Offer fewer, clearer tools.** A long list makes it harder for the model to pick the right one.
+- **Every layer has a cost.** Agents calling agents, and servers behind servers, add delay and make failures harder to trace.
+- **Limit local access.** Give a file server one folder, not your whole disk.
+
+## How to choose
+
+Ask these in order:
+
+1. Does the data live on the user's machine? Use **local resource access**.
+2. Does the work take longer than someone would wait? Use **event-driven integration**.
+3. Does it always need the same few calls? Use a **composite service**.
+4. Does it need its own reasoning? Use **MCP-to-agent**.
+5. Do you have many servers to organize? Use **hierarchical MCP**.
+6. None of these? Use a **direct API wrapper**.
+
+## Resources
+
+- More like this: [Machine Learning & AI playlist](https://www.youtube.com/playlist?list=PL55symSEWBbNdxIf2LRPWB_ZBBUjDmYil)
+- Previous: [MCP Architecture Explained](/blog/mcp-architecture-explained-hosts-clients-servers-json-rpc)
+- Related: [Securing AI agents](/blog/securing-ai-agents-from-doing-bad-things)
+- The [post about these patterns](https://www.linkedin.com/posts/rakeshgohel01_what-are-the-best-ways-to-utilize-mcp-for-activity-7399074020496764928-fbmt/) that the video refers to
+
+For more on this topic, visit the [#mcp tag page](/tags/mcp) or jump to the [channel uploads list](/videos) for everything else.

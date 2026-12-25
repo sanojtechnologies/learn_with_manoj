@@ -148,6 +148,14 @@ const TAG_DESCRIPTIONS: Record<string, string> = {
     'The AI Explained series: short, focused episodes on individual AI building blocks: transformers, attention, tokenization, memory, tool use, multi-agent systems, and more.',
   'ai-agents':
     'How autonomous AI agents reason, plan, use tools, and stay aligned with your intent: the ReAct loop, agentic RAG, and multi-agent orchestration.',
+  mcp:
+    'The Model Context Protocol, the open standard that connects AI apps to tools and data: what it solves, how clients and servers work together, and the patterns for using it well.',
+  kubernetes:
+    'Kubernetes for beginners: containers, pods, nodes, clusters, services and Ingress, what each one does, and how they work together to keep an app running.',
+  databases:
+    'Getting more out of your database: finding slow queries, using indexes well, and knowing when to cache, archive or split the load.',
+  'apache-nifi':
+    'Apache NiFi for beginners: FlowFiles, processors, connections, back pressure and process groups, with notes on what changed in NiFi 2.',
   llm:
     'Large language models: how they think, why they fail, what RAG fixes, and how to evaluate them. The fundamentals every engineer building on top of an LLM should internalise.',
   'machine-learning':

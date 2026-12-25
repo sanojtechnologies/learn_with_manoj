@@ -1,0 +1,68 @@
+---
+title: "LangChain Explained in 8 Minutes - Models, Chains, Agents & More"
+description: "LangChain's six building blocks explained: models, prompts, memory, indexes, chains and agents, how they fit together, and what changed in version 1."
+pubDate: 2026-03-11
+tags:
+  - ai
+  - llm
+  - ai-agents
+youtubeId: XqfkW-7KUGM
+---
+
+On its own, a language model only takes in text and gives back text. It doesn't know your documents, remember yesterday or look anything up. LangChain is a framework that supplies the parts around the model.
+
+> **Changed since the video:** LangChain 1 is built around agents. The six ideas below still apply, but some of the older code moved to a separate package. See "What's different in LangChain 1".
+
+## What's in the video (7m 46s)
+
+- **0:00** Introduction: What is LangChain?
+- **0:17** Why LLMs Need Help?
+- **1:03** LangChain Comes to Rescue LLMs
+- **1:39** Components of LangChain
+- **2:18** Component 1: Models in LangChain (LLMs, Chat Models, Embeddings)
+- **2:53** Component 2: Prompts & Prompt Templates in LangChain
+- **3:27** Component 3: Memory in LangChain (With vs Without Memory)
+- **4:03** Component 4: Indexes & Vector Stores in LangChain
+- **4:39** Component 5: Chains in LangChain (Sequential LLM Calls)
+- **5:16** Component 6: Agents & Tools in LangChain
+- **5:40** Practical Case: Public Holidays Chatbot - How LangChain Components Work Together?
+- **6:43** Why LangChain is Important for LLMs and Makes it Practical?
+- **7:16** Summary & Wrap-up: What is LangChain?
+
+## The six components
+
+| Component | What it does |
+| --- | --- |
+| **Models** | One way to call different providers: chat models and embedding models |
+| **Prompts** | Templates with blanks you fill in, such as a question or a date |
+| **Memory** | Keeps the conversation so far, so follow-up questions make sense |
+| **Indexes** | Store your documents so the relevant parts can be found |
+| **Chains** | Run steps in order, with one step's output feeding the next |
+| **Agents and tools** | Let the model decide which tool to use, and when |
+
+## How they work together
+
+The video builds a public holidays chatbot. Someone asks, "When is the next long weekend?" A prompt template wraps the question, memory adds what was said earlier, an index or tool finds the holiday dates, and the model writes the answer.
+
+## What's different in LangChain 1
+
+- **Agents come first.** You create one with `create_agent`, giving it a model, tools and a system prompt.
+- **Older chains moved.** Classes such as `LLMChain` and `ConversationChain` are now in the `langchain-classic` package, along with the older retrievers and indexes.
+- **Memory works differently.** You give the agent a *checkpointer*, which saves each conversation.
+
+If a tutorial imports `LLMChain` from `langchain`, it was written for an older version.
+
+## Key takeaways
+
+- **LangChain connects things.** It doesn't make the model itself smarter.
+- **Use a chain when you know the steps**, and an agent when the model has to work them out.
+- **You may not need it.** For one prompt and one answer, calling the provider directly is simpler.
+
+## Resources
+
+- More like this: [Machine Learning & AI playlist](https://www.youtube.com/playlist?list=PL55symSEWBbNdxIf2LRPWB_ZBBUjDmYil)
+- Related: [RAG explained](/blog/ai-masterclass-finally-understand-rag) and [how AI agents use tools](/blog/ai-explained-how-ai-uses-tools-react-loop-tool-use-demystified)
+- [LangChain documentation](https://docs.langchain.com/oss/python/langchain/overview)
+- [LangChain 1 migration guide](https://docs.langchain.com/oss/python/migrate/langchain-v1)
+
+For more on this topic, visit the [#ai tag page](/tags/ai) or jump to the [channel uploads list](/videos) for everything else.

@@ -1,0 +1,77 @@
+---
+title: "MCP Architecture Explained - Hosts, Clients, Servers & JSON-RPC"
+description: "Inside the Model Context Protocol: hosts, clients and servers, the data and transport layers, tools, resources and prompts, and what changed in July 2026."
+pubDate: 2026-03-13
+tags:
+  - ai
+  - mcp
+  - ai-agents
+youtubeId: "7KlapF6BfNU"
+---
+
+The [first MCP video](/blog/model-context-protocol-mcp-explained) covered what the protocol is for. This one opens it up: who talks to whom, what the messages look like, and how a tool call travels from an AI app to a server and back.
+
+> **Changed since the video:** the July 2026 version of MCP removed the opening handshake shown under "Lifecycle Management". The section below explains what replaced it.
+
+## What's in the video (7m 8s)
+
+- **0:00** Introduction: MCP Architecture Overview
+- **0:30** Scope: What MCP Covers (Spec, SDKs, Dev Tools, Servers)
+- **1:00** Participants: MCP Host, Client & Server Explained
+- **2:00** The Two Layers: Data Layer vs Transport Layer
+- **2:45** Transport Layer: STDIO vs Streamable HTTP
+- **3:15** Data Layer Protocol: JSON-RPC 2.0
+- **3:45** Lifecycle Management: Initialization & Capability Negotiation
+- **4:15** Primitives: Tools, Resources & Prompts
+- **5:00** Notifications: Real-Time Updates Between Client & Server
+- **5:30** Full Example: Init → Tool Discovery → Tool Execution → Notifications
+- **6:45** Summary
+
+## Who's involved
+
+| Part | What it does | Example |
+| --- | --- | --- |
+| **Host** | The AI app you use | Claude Desktop, VS Code |
+| **Client** | Lives inside the host and connects to one server | One client per server |
+| **Server** | Offers tools and data | A database or file server |
+
+## Two layers
+
+- **The data layer** is what is said. Messages use JSON-RPC 2.0, a simple format for requests and responses.
+- **The transport layer** is how it travels. **STDIO** is for a server running on your own machine, and **Streamable HTTP** is for a remote one.
+
+The messages mean the same on both, so a server can move from local to remote without changing what it offers.
+
+## What a server can offer
+
+- **Tools** are actions the model can take, such as running a query.
+- **Resources** are data it can read, such as a file.
+- **Prompts** are ready-made templates, such as a code review request.
+
+## What changed in July 2026
+
+| In the video | In the 2026-07-28 version |
+| --- | --- |
+| The client and server start with an `initialize` handshake | No handshake. Every request carries its version and the client's capabilities |
+| Capabilities are agreed once per connection | The client can call `server/discover` to ask what a server supports |
+| The connection has a session | MCP is stateless, so each request stands on its own |
+| Servers send updates over the open connection | The client asks for updates with `subscriptions/listen` |
+
+Older clients and servers still use the handshake, and the specification explains how the two work together. If you use an official SDK, check which version it supports.
+
+## Key takeaways
+
+- **One host, many clients, one server each.**
+- **Tools act, resources inform, prompts guide.**
+- **The usual flow is**: discover the tools, call one, return the result to the model.
+- **Check the date on any MCP tutorial**, including this video. The parts are the same, but the opening steps are different.
+
+## Resources
+
+- More like this: [Machine Learning & AI playlist](https://www.youtube.com/playlist?list=PL55symSEWBbNdxIf2LRPWB_ZBBUjDmYil)
+- Previous: [Model Context Protocol (MCP) Explained](/blog/model-context-protocol-mcp-explained)
+- Next: [MCP Design Patterns for AI Agents](/blog/mcp-design-patterns-for-ai-agents)
+- [MCP architecture docs](https://modelcontextprotocol.io/docs/learn/architecture)
+- [What changed in the latest specification](https://modelcontextprotocol.io/specification/latest/changelog)
+
+For more on this topic, visit the [#mcp tag page](/tags/mcp) or jump to the [channel uploads list](/videos) for everything else.

@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { XMLParser } from 'fast-xml-parser';
 import { describe, expect, it } from 'vitest';
+import { SERIES } from '@/lib/series';
 import { $, $$, DIST, SITE, allRoutes, canonicalFor, canonicalOf, dom, loadPosts, meta, pageExists, postHref, readDist, text, walk } from './helpers';
 
 const routes = allRoutes();
@@ -206,5 +207,15 @@ describe('redirects', () => {
     const rule = redirects.find((r) => r.source === '/apache-nifi-overview');
     expect(rule).toMatchObject({ permanent: true });
     expect(loadPosts().map(postHref)).toContain(rule!.destination);
+  });
+});
+
+describe('series starting points', () => {
+  it.each(SERIES.map((s) => [s.slug, s] as const))('%s starts with its first episode', (_, def) => {
+    const start = loadPosts().find((p) => postHref(p) === `/blog/${def.start}`)!;
+    const doc = dom(`/tags/${def.tags.find((t) => start.tags.includes(t))}`);
+    const first = $(doc, 'ol.syllabus--page > li');
+    expect(first?.classList.contains('is-start')).toBe(true);
+    expect($(first!, 'a').getAttribute('href')).toBe(`/blog/${def.start}`);
   });
 });

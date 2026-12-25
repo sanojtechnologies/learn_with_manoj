@@ -1,0 +1,66 @@
+---
+title: "Simple Factory Pattern | The Easiest Design Pattern to Learn? | 3/25"
+description: "The Simple Factory pattern explained with a door factory: how it hides object creation behind one call, when it helps, and when it's over-engineering."
+pubDate: 2026-04-25
+tags:
+  - design-patterns
+  - oop
+  - software-engineering
+  - creational-patterns
+youtubeId: yG4Ful3zWYE
+---
+
+When you need a door, you don't chop down a tree and forge the nails. You call a factory, say what size you want, and a door arrives. The Simple Factory pattern does the same for objects.
+
+## What's in the video (4m 36s)
+
+- **0:00** Simple Factory Pattern
+- **0:28** The DIY Process of Object Creation
+- **1:11** Simple Factory Pattern - Ordering from the Object Factory
+- **1:28** The DIY Process vs Simple Factory Pattern
+- **1:43** What is Simple Factory Pattern?
+- **2:32** How a Simple Factory Pattern Works?
+- **3:04** When to use a Simple Factory Pattern?
+
+## How it works
+
+The code that needs an object asks the factory for it, and never sees how it was made:
+
+```typescript
+interface Door {
+  width: number;
+  height: number;
+}
+
+class WoodenDoor implements Door {
+  constructor(public width: number, public height: number) {}
+}
+
+class SteelDoor implements Door {
+  constructor(public width: number, public height: number) {}
+}
+
+function makeDoor(kind: 'wood' | 'steel', width: number, height: number): Door {
+  return kind === 'steel' ? new SteelDoor(width, height) : new WoodenDoor(width, height);
+}
+
+const door = makeDoor('wood', 100, 200);
+```
+
+If steel doors later need a lock fitted, you change `makeDoor` and nothing else.
+
+## Key takeaways
+
+- **One place creates the objects.** Callers depend on what they get, not on how it's built.
+- **Use it when creation takes real logic**, when you choose between several similar classes, or when the same `new` calls are repeated around the code.
+- **Skip it for simple construction.** Wrapping a single plain `new` in a factory adds a layer and hides nothing. That is the most common beginner mistake with this pattern.
+- **It isn't one of the 23 Gang of Four patterns.** It's a common idiom, and a good first step towards [Factory Method](/blog/factory-method-pattern-vs-simple-factory-pattern-finally-explained), which is.
+
+## Resources
+
+- Full **Design Patterns** series: [YouTube playlist](https://www.youtube.com/playlist?list=PL55symSEWBbPUR_p8ID98itC2e37f6zw8)
+- Previous episode: [Types of Design Patterns](/blog/types-of-design-patterns-creational-structural-behavioral)
+- Next episode: [Factory Method Pattern vs Simple Factory Pattern](/blog/factory-method-pattern-vs-simple-factory-pattern-finally-explained)
+- Source notes / code: [Simple Factory](https://github.com/learnwithmanoj/design-patterns-simplified/blob/main/03-creational-simple-factory.md)
+
+For more in this series, visit the [#design-patterns tag page](/tags/design-patterns) or jump to the [channel uploads list](/videos) for everything else.
