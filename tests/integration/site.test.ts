@@ -183,3 +183,11 @@ describe('typography', () => {
     expect(curly).toBeGreaterThan(0);
   });
 });
+
+describe('stylesheet', () => {
+  it('writes width queries in the form older Safari understands', () => {
+    const css = walk(DIST).filter((f) => f.endsWith('.css')).map(readDist).join('\n');
+    expect(css).toMatch(/\(max-width:\s*60rem\)/u);
+    expect(css).not.toMatch(/\(width\s*[<>]/u);
+  });
+});
