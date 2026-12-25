@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { XMLParser } from 'fast-xml-parser';
 import { describe, expect, it } from 'vitest';
-import { $$, DIST, SITE, allRoutes, canonicalFor, canonicalOf, dom, meta, pageExists, readDist, text, walk } from './helpers';
+import { $, $$, DIST, SITE, allRoutes, canonicalFor, canonicalOf, dom, loadPosts, meta, pageExists, postHref, readDist, text, walk } from './helpers';
 
 const routes = allRoutes();
 
@@ -167,5 +167,19 @@ describe('site-wide: sitemap, robots and build hygiene', () => {
       const body = text(dom(route).body);
       for (const bad of ['undefined', 'NaN', '[object Object]', 'lorem ipsum']) expect(body, `${route}: ${bad}`).not.toContain(bad);
     }
+  });
+});
+
+describe('typography', () => {
+  it('sets curly quotes and apostrophes in post prose', () => {
+    let curly = 0;
+    for (const post of loadPosts()) {
+      const prose = $(dom(postHref(post)), '.prose').cloneNode(true) as Element;
+      for (const el of prose.querySelectorAll('code, pre, .player')) el.remove();
+      const copy = text(prose);
+      expect(copy.match(/\w'\w/gu) ?? [], post.slug).toEqual([]);
+      curly += copy.match(/\w\u2019\w/gu)?.length ?? 0;
+    }
+    expect(curly).toBeGreaterThan(0);
   });
 });
